@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Staff login (EN)</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.pg{width:1300px;height:880px;box-sizing:border-box;display:flex;flex-direction:column;background:#F5F6F6;font-family:'IBM Plex Sans Arabic',sans-serif;direction:ltr;overflow:hidden;color:#1A1A1A}
+.hd{background:#008069;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.nm{font-weight:700;font-size:21px;margin:0}
+.sub{font-size:13px;color:#E3F7EF;margin:2px 0 0}
+.lg{display:flex;background:rgba(255,255,255,.16);border-radius:10px;padding:3px;gap:2px}
+.lg button{font-family:inherit;font-size:15px;font-weight:600;border:0;border-radius:8px;padding:8px 16px;background:transparent;color:#fff}
+.lg button[aria-pressed="true"]{background:#fff;color:#005C4B}
+.main{flex:1;display:flex;align-items:center;justify-content:center}
+.card{width:440px;background:#fff;border-radius:18px;padding:32px;display:flex;flex-direction:column;align-items:center;gap:20px;box-sizing:border-box}
+.h1{margin:0;font-size:26px;font-weight:700}
+.p{margin:0;font-size:15px;color:#41525D;text-align:center;line-height:1.6}
+.dots{display:flex;gap:14px;direction:ltr}
+.d{width:52px;height:60px;border-radius:12px;border:2px solid #9AA5AB;display:flex;align-items:center;justify-content:center}
+.d.on{border-color:#008069}
+.d.on span{width:14px;height:14px;border-radius:50%;background:#1A1A1A}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;width:100%;direction:ltr}
+.k{font-family:inherit;font-size:24px;font-weight:600;height:64px;border-radius:14px;border:1px solid #D5DADD;background:#F5F6F6;color:#1A1A1A}
+.k.s{font-size:16px;background:#fff}
+.cta{font-family:inherit;font-size:18px;font-weight:700;background:#008069;color:#fff;border:0;border-radius:14px;padding:14px;width:100%}
+.ft{margin:0;font-size:13px;color:#54656F;text-align:center}
+</style>
+</helmet>
+<div class="pg" dir="ltr">
+<div class="hd"><div><p class="nm">Muwalif: staff screen</p><p class="sub">مغسلة النخبة • فرع النرجس</p></div><div class="lg" role="group" aria-label="Screen language"><button type="button" aria-pressed="false" lang="ar">عربي</button><button type="button" aria-pressed="true">English</button></div></div>
+<div class="main">
+<div class="card">
+<h1 class="h1">Shop login code</h1>
+<p class="p">One code for all shop staff.<br>Get it from the owner.</p>
+<div class="dots" role="img" aria-label="2 of 4 digits entered">
+<span class="d on"><span></span></span><span class="d on"><span></span></span><span class="d"></span><span class="d"></span>
+</div>
+<div class="kp">
+<button class="k" type="button">1</button><button class="k" type="button">2</button><button class="k" type="button">3</button>
+<button class="k" type="button">4</button><button class="k" type="button">5</button><button class="k" type="button">6</button>
+<button class="k" type="button">7</button><button class="k" type="button">8</button><button class="k" type="button">9</button>
+<button class="k s" type="button">Clear</button><button class="k" type="button">0</button><button class="k s" type="button" aria-label="Delete last digit">Delete</button>
+</div>
+<button class="cta" type="button">Log in</button>
+<p class="ft">This device stays logged in until you log out</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1300,"height":880}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

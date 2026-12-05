@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>رمز غلط وتأكيد الشيل</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.ph{width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F5F6F6;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;overflow:hidden;color:#1A1A1A}
+.hd{background:#008069;color:#fff;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.nm{font-weight:700;font-size:17px;margin:0}
+.sub{font-size:12px;color:#E3F7EF;margin:0}
+.add{font-family:inherit;font-size:14px;font-weight:700;background:#fff;color:#005C4B;border:0;border-radius:10px;padding:0 12px;min-height:48px}
+.lg{font-family:inherit;font-size:13px;font-weight:600;border:1px solid rgba(255,255,255,.5);border-radius:8px;background:transparent;color:#fff;min-height:48px;padding:0 10px}
+.tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#fff;border-bottom:1px solid #D5DADD}
+.tab{font-family:inherit;font-size:13px;font-weight:600;border:0;background:#fff;color:#41525D;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;border-bottom:3px solid transparent}
+.tab b{font-size:17px;color:#1A1A1A}
+.tab[aria-selected="true"]{border-bottom-color:#008069;color:#005C4B}
+.list{flex:1;padding:12px;display:flex;flex-direction:column;gap:10px;overflow:hidden}
+.k{background:#fff;border-radius:14px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pl{font-weight:700;font-size:20px;margin:0}
+.ds{font-size:14px;color:#41525D;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tg{font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;background:#F0F2F5;color:#41525D}
+.tg.g{background:#E6F6EC;color:#065F25}.tg.o{background:#FFF1E0;color:#7A3E00}
+.row{display:flex;gap:6px}
+.bt{flex:1;font-family:inherit;font-size:17px;font-weight:700;border-radius:12px;min-height:52px;border:0;background:#008069;color:#fff}
+.sm{flex:1;font-family:inherit;font-size:14px;font-weight:600;border-radius:10px;min-height:48px;background:#fff;color:#1A1A1A;border:1px solid #C9D1D5}
+.sm.w{color:#A11A1A;border-color:#E5B4B4}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFF6D6;border-radius:10px;padding:6px 8px}
+.rw b{font-size:13px;color:#5C4400}
+.rw button{font-family:inherit;font-size:13px;font-weight:700;border:1px solid #B88A00;background:#fff;color:#5C4400;border-radius:8px;min-height:48px;padding:0 10px}
+.note{margin:0;font-size:12px;color:#54656F;line-height:1.5;text-align:center}
+.ov{position:absolute;inset:0;background:rgba(17,27,33,.45)}
+.sh{position:absolute;left:0;right:0;bottom:0;background:#fff;border-radius:18px 18px 0 0;padding:18px 16px 20px;display:flex;flex-direction:column;gap:12px}
+.h2{margin:0;font-size:19px;font-weight:700}
+.p{margin:0;font-size:14px;color:#41525D;line-height:1.6}
+.err{background:#FDECEC;color:#7A1414;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin:0}
+.kb{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.kb button{font-family:inherit;font-size:17px;font-weight:600;min-height:48px;border-radius:10px;border:1px solid #D5DADD;background:#F5F6F6;color:#1A1A1A}
+.nb{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;direction:ltr}
+.nb button{font-family:inherit;font-size:18px;font-weight:600;min-height:48px;border-radius:10px;border:1px solid #D5DADD;background:#fff;color:#1A1A1A}
+.plate{display:flex;gap:8px;justify-content:center}
+.pb{border:2px solid #1A1A1A;border-radius:10px;padding:6px 14px;font-size:24px;font-weight:700;min-width:110px;text-align:center}
+.lbl{font-size:12px;color:#54656F;text-align:center;margin:0}
+</style>
+</helmet>
+<div class="ph" dir="rtl" style="position:relative">
+<div class="hd"><div><p class="nm">موالف: شاشة الموظف</p><p class="sub">مغسلة النخبة • فرع النرجس</p></div></div>
+<div class="list" style="gap:14px">
+<div class="k"><h2 class="h2">رمز دخول المحل</h2>
+<p class="err" role="alert">الرمز غلط. جرّب مرة ثانية، أو اطلبه من المالك.</p>
+<button class="bt" type="button">جرّب مرة ثانية</button></div>
+<p class="note">تحت: تأكيد «شيل» لسيارة في الغسيل أو الجاهزة (في الانتظار: بلا تأكيد، حسب الحزمة)</p>
+</div>
+<div class="ov" aria-hidden="true" style="top:430px"></div>
+<div class="sh" role="dialog" aria-label="تأكيد الشيل">
+<h2 class="h2">تشيل أ ب ج 1234 من الطابور؟</h2>
+<p class="p">السيارة قيد الغسيل. الزيارة تنلغي بلا رسالة للعميل، وما تدخل الدخل.</p>
+<div class="row"><button class="sm" type="button">لا، رجوع</button><button class="bt" type="button" style="background:#A11A1A">إيه، شيلها</button></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

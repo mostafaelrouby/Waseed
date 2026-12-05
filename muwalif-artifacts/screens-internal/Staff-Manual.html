@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>تسجيل يدوي من الموظف</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#027EB5}a:hover{color:#015A82}
+.pg{width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F5F6F6;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;overflow:hidden;color:#1A1A1A}
+.hd{background:#008069;color:#fff;padding:16px 20px}
+.nm{font-weight:700;font-size:19px;margin:0}
+.sub{font-size:12px;color:#E3F7EF;margin:2px 0 0}
+.body{flex:1;padding:16px;display:flex;flex-direction:column;gap:14px}
+.f{display:flex;flex-direction:column;gap:6px}
+.f label,.lb{font-size:13px;font-weight:600}
+.in{font-family:inherit;font-size:16px;border:1px solid #9AA5AB;border-radius:10px;padding:10px 12px;background:#fff;color:#1A1A1A}
+.plate{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.note{background:#FFF1E0;color:#7A3E00;border:1px solid #F3C892;border-radius:12px;padding:10px 14px;font-size:14px;line-height:1.6;margin:0}
+.note b{font-weight:700}
+.acts{margin-top:auto;display:flex;flex-direction:column;gap:10px}
+.cta{font-family:inherit;font-size:16px;font-weight:700;background:#008069;color:#fff;border:0;border-radius:12px;padding:13px}
+.gb{font-family:inherit;font-size:15px;font-weight:600;background:#fff;color:#1A1A1A;border:1px solid #9AA5AB;border-radius:12px;padding:12px}
+</style>
+</helmet>
+<div class="pg" dir="rtl">
+<div class="hd"><p class="nm">تسجيل سيارة يدوي</p><p class="sub">للعميل اللي ما مسح الكود • شاشة الموظف في موالف</p></div>
+<div class="body">
+<div class="f"><label for="ph">جوال العميل</label><input class="in" id="ph" inputmode="tel" placeholder="05X XXX XXXX"></div>
+<div class="f"><span class="lb">رقم اللوحة</span>
+<div class="plate"><input class="in" aria-label="حروف اللوحة" value="ر س ص"><input class="in" aria-label="أرقام اللوحة" value="1102"></div></div>
+<div class="f"><label for="sv">الخدمة</label><select class="in" id="sv"><option>غسيل خارجي • 20 ريال</option><option>غسيل داخلي وخارجي • 35 ريال</option><option>تلميع • 120 ريال</option></select></div>
+<p class="note"><b>اسأله أول: تقدر تمسح الكود؟</b> أسرع له وأوفر للمحل.<br>إذا ما قدر، بنرسل له رسالة «سجّلنا سيارتك، ردّ بتم».</p>
+<div class="acts">
+<button class="cta" type="button">سجّل وأرسل</button>
+<button class="gb" type="button">بدون جوال (بدون رسائل)</button>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

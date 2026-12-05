@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>إعداد المحل</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.pg{width:1300px;height:880px;box-sizing:border-box;display:flex;flex-direction:column;background:#F5F6F6;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;overflow:hidden;color:#1A1A1A}
+.hd{background:#1A1A1A;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.nm{font-weight:700;font-size:21px;margin:0}
+.sub{font-size:13px;color:#D5DADD;margin:2px 0 0}
+.save{font-family:inherit;font-size:15px;font-weight:700;background:#008069;color:#fff;border:0;border-radius:10px;padding:10px 22px}
+.grid{flex:1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:18px 24px;min-height:0}
+.sec{background:#fff;border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:12px}
+.h2{margin:0;font-size:17px;font-weight:700}
+.f{display:flex;flex-direction:column;gap:4px}
+.f label{font-size:13px;font-weight:600;color:#41525D}
+.in{font-family:inherit;font-size:15px;border:1px solid #9AA5AB;border-radius:10px;padding:8px 12px;background:#fff;color:#1A1A1A;min-width:0}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.svr{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1.3fr) minmax(0,0.6fr) minmax(0,0.5fr);gap:8px;align-items:center}
+.th{font-size:12px;font-weight:600;color:#54656F}
+.lk{font-family:inherit;font-size:14px;font-weight:600;background:#fff;color:#005C4B;border:1px dashed #008069;border-radius:10px;padding:8px}
+.rm{font-family:inherit;font-size:13px;background:#fff;color:#A11A1A;border:1px solid #E5B4B4;border-radius:8px;padding:6px}
+.hint{margin:0;font-size:12px;color:#54656F;line-height:1.5}
+.qr{display:flex;gap:14px;align-items:center}
+.qb{width:84px;height:84px;flex:none;border:2px solid #1A1A1A;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:12px;color:#41525D;background:#F5F6F6}
+.gb{font-family:inherit;font-size:14px;font-weight:600;background:#fff;color:#1A1A1A;border:1px solid #9AA5AB;border-radius:10px;padding:8px 14px}
+.dis{background:#ECEEEF;color:#6B7B83}
+.dis .h2{color:#54656F}
+.dis .in{background:#F5F6F6;border-color:#C9D1D5;color:#6B7B83}
+.dis label{color:#6B7B83}
+.jan{align-self:flex-start;font-size:12px;font-weight:700;background:#fff;color:#41525D;border-radius:8px;padding:2px 10px}
+</style>
+</helmet>
+<div class="pg" dir="rtl">
+<div class="hd"><div><p class="nm">إعداد محل جديد</p><p class="sub">شاشة داخلية للإعداد • ما يشوفها المالك ولا الموظف</p></div><button class="save" type="button">حفظ وتشغيل المحل</button></div>
+<div class="grid">
+<div class="sec"><h2 class="h2">المحل والفرع</h2>
+<div class="f"><label for="sn">اسم المحل</label><input class="in" id="sn" value="مغسلة النخبة"></div>
+<div class="two"><div class="f"><label for="br">اسم الفرع</label><input class="in" id="br" value="فرع النرجس"></div><div class="f"><label for="bc">كود الفرع (في رسالة الـQR)</label><input class="in" id="bc" value="N01" dir="ltr"></div></div>
+<div class="two"><div class="f"><label for="op">جوال المالك (للتقرير و«تقرير» أو report)</label><input class="in" id="op" value="05X XXX XXXX" dir="ltr" inputmode="tel"></div><div class="f"><label for="orl">لغة تقرير المالك</label><select class="in" id="orl"><option>عربي</option><option>English</option></select></div></div>
+<div class="qr"><div class="qb" role="img" aria-label="معاينة كود QR الفرع">QR N01</div><div style="display:flex;flex-direction:column;gap:6px"><p class="hint">الـQR يفتح واتساب المحل برسالة «وصلت N01».</p><button class="gb" type="button">تحميل ملصق الـQR للطباعة</button></div></div>
+</div>
+<div class="sec"><h2 class="h2">الخدمات والأسعار</h2>
+<div class="svr"><span class="th">اسم الخدمة (عربي)</span><span class="th">اسم الخدمة (إنجليزي، اختياري)</span><span class="th">السعر (ريال)</span><span class="th"></span></div>
+<div class="svr"><input class="in" aria-label="اسم الخدمة 1 بالعربي" value="غسيل خارجي"><input class="in" aria-label="Service 1 name in English" value="Exterior wash" dir="ltr"><input class="in" aria-label="سعر الخدمة 1" value="20" inputmode="numeric"><button class="rm" type="button">حذف</button></div>
+<div class="svr"><input class="in" aria-label="اسم الخدمة 2 بالعربي" value="غسيل داخلي وخارجي"><input class="in" aria-label="Service 2 name in English" value="Interior &amp; exterior wash" dir="ltr"><input class="in" aria-label="سعر الخدمة 2" value="35" inputmode="numeric"><button class="rm" type="button">حذف</button></div>
+<div class="svr"><input class="in" aria-label="اسم الخدمة 3 بالعربي" value="تلميع"><input class="in" aria-label="Service 3 name in English" value="Polish" dir="ltr"><input class="in" aria-label="سعر الخدمة 3" value="120" inputmode="numeric"><button class="rm" type="button">حذف</button></div>
+<button class="lk" type="button">+ إضافة خدمة</button>
+<p class="hint">تظهر للعميل في صفحة التذكرة وللموظف في الشاشة بلغته: الاسم الإنجليزي يظهر لمن اختار EN، وهو اختياري (لو فاضي يظهر الاسم العربي).</p>
+</div>
+<div class="sec"><h2 class="h2">شاشة الموظف</h2>
+<div class="two"><div class="f"><label for="pin">رمز دخول المحل (واحد لكل الموظفين)</label><input class="in" id="pin" value="4827" dir="ltr" inputmode="numeric"></div>
+<div class="f"><label for="ln">لغة الشاشة الافتراضية</label><select class="in" id="ln"><option>عربي</option><option>English</option></select></div></div>
+<p class="hint">الموظف يقدر يبدّل بين عربي وEnglish من الشاشة نفسها.</p>
+</div>
+<div class="sec"><h2 class="h2">المكافأة والبيانات</h2>
+<div class="f"><label for="rw">خدمة المكافأة (الغسلة المجانية بعد 5 أختام)</label><select class="in" id="rw"><option>غسيل خارجي • تصير 0 ريال في غسلة المكافأة</option><option>غسيل داخلي وخارجي</option><option>تلميع</option></select></div>
+<p class="hint">غسلة المكافأة ما تكسب ختم. لو العميل اختار خدمة غيرها، المكافأة تبقى لزيارة جاية.</p>
+<div style="border:1px solid #E5B4B4;background:#FDECEC;border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px">
+<b style="font-size:14px;color:#7A1414">مسح كل بيانات المحل</b>
+<p class="hint" style="color:#5C1A1A">لو توقفت التجربة: يمسح العملاء والسيارات والزيارات والأختام والسجلات، ويشمل النسخ الاحتياطية والـlogs. ما يتراجع.</p>
+<label class="hint" for="wc" style="color:#5C1A1A;font-weight:600">للتأكيد اكتب كود الفرع (N01)، وبعدها تأكيد ثاني</label>
+<div class="two"><input class="in" id="wc" placeholder="N01" dir="ltr"><button class="rm" type="button" style="font-size:14px;font-weight:700;padding:8px">امسح كل البيانات</button></div>
+</div>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1300,"height":880}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

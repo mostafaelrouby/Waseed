@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>التذكرة: الحالة الحية</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#027EB5}a:hover{color:#015A82}
+.pg{width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#F5F6F6;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;overflow:hidden;color:#1A1A1A}
+.url{background:#E7E9EA;color:#41525D;font-size:12px;text-align:center;padding:8px;direction:ltr}
+.hd{background:#008069;color:#fff;padding:16px 20px}
+.nm{font-weight:700;font-size:19px;margin:0}
+.sub{font-size:12px;color:#E3F7EF;margin:2px 0 0}
+.body{flex:1;padding:16px;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:4px}
+.car{font-weight:700;font-size:17px;margin:0}
+.muted{color:#41525D;font-size:14px;margin:0}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.steps li{display:flex;align-items:center;gap:10px;font-size:15px}
+.dot{width:16px;height:16px;border-radius:50%;flex:none;border:2px solid #C9D1D5;background:#fff}
+.done .dot{background:#1E9E4A;border-color:#1E9E4A}
+.done{color:#065F25}
+.now .dot{background:#F2B705;border-color:#B88A00}
+.now{font-weight:700}
+.todo{color:#6B7B83}
+.pk{background:#EAF1FC;color:#1F4D99;border-radius:12px;padding:10px 14px;font-size:14px;font-weight:600}
+.h2{font-weight:700;font-size:15px;margin:6px 0 0}
+.gb{font-family:inherit;font-size:15px;font-weight:600;background:#fff;color:#1A1A1A;border:1px solid #9AA5AB;border-radius:12px;padding:12px;text-align:center}
+.gb.warn{color:#A11A1A;border-color:#E5B4B4}
+.pw{margin:0;text-align:center;font-size:12px;color:#54656F}
+</style>
+</helmet>
+<div class="pg" dir="rtl">
+<div class="url">app.example/t/Rz4wL8tB</div>
+<div class="hd"><p class="nm">مغسلة النخبة</p><p class="sub">فرع النرجس</p></div>
+<div class="body">
+<div class="card"><p class="car">أ ب ج 1234</p><p class="muted">غسيل داخلي وخارجي • 35 ريال</p></div>
+<div class="card">
+<ol class="steps">
+<li class="done"><span class="dot" aria-hidden="true"></span>وصلت 4:12 م</li>
+<li class="now"><span class="dot" aria-hidden="true"></span>في الانتظار: دورك 4، قدامك 3 سيارات</li>
+<li class="todo"><span class="dot" aria-hidden="true"></span>قيد الغسيل</li>
+<li class="todo"><span class="dot" aria-hidden="true"></span>جاهزة للاستلام: نبلغك على واتساب</li>
+</ol>
+</div>
+<div class="pk">أختامك 4 من 5، والسادسة علينا. هذي الغسلة تضيف لك ختم بعد الدفع</div>
+<p class="h2">تبي تغيّر شي؟</p>
+<button class="gb" type="button">غيّر الخدمة (قبل يبدأ الغسيل)</button>
+<button class="gb" type="button">بمشي وأرجع، بلغوني إذا جهزت</button>
+<button class="gb warn" type="button">إلغاء الزيارة</button>
+<p class="pw">بخدمة موالف</p>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

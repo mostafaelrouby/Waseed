@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The one auto-reply (EN)</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#027EB5}a:hover{color:#015A82}
+.ph{width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#EFEAE2;font-family:'IBM Plex Sans Arabic',sans-serif;direction:ltr;overflow:hidden}
+.hd{background:#008069;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:#D1F4E8;color:#005C4B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.nm{font-weight:700;font-size:17px;margin:0}
+.sub{font-size:12px;color:#E3F7EF;margin:0}
+.chat{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:6px;overflow:hidden}
+.day{align-self:center;background:#fff;color:#54656F;font-size:12px;padding:3px 10px;border-radius:8px}
+.in{align-self:flex-start;max-width:300px;display:flex;flex-direction:column;gap:2px}
+.out{align-self:flex-end;max-width:300px;display:flex;flex-direction:column;gap:2px}
+.b{background:#fff;border-radius:10px;padding:8px 10px 5px;font-size:15px;line-height:1.6;color:#111B21;white-space:pre-line;margin:0}
+.out .b{background:#D9FDD3}
+.t{display:block;font-size:11px;color:#54656F;text-align:right;margin-top:2px}
+.btn{display:block;background:#fff;border-radius:10px;padding:10px;text-align:center;color:#027EB5;font-weight:600;font-size:15px;border:0;width:100%;font-family:inherit;cursor:pointer}
+.nt{align-self:center;max-width:300px;background:#FFF6D6;color:#5C4400;border:1px dashed #B88A00;border-radius:10px;padding:6px 12px;font-size:12px;line-height:1.5;text-align:center;margin:0}
+.bar{background:#F0F2F5;padding:10px 14px}
+.inp{background:#fff;border-radius:20px;padding:9px 14px;color:#54656F;font-size:14px}
+</style>
+</helmet>
+<div class="ph" dir="ltr">
+<div class="hd"><div class="av" aria-hidden="true">ن</div><div><p class="nm">مغسلة النخبة</p><p class="sub">Verified business account</p></div></div>
+<div class="chat">
+<span class="day">Today</span>
+<p class="nt">Saved language EN (first visits: Arabic + one English line).</p>
+<div class="out"><p class="b">وصلت N01<span class="t">4:12 PM ✓✓</span></p></div>
+<div class="in"><p class="b">Welcome to مغسلة النخبة!
+Your number in line: 4
+3 cars ahead of you
+Pick your service and add your plate using the link so we can get your car ready.<span class="t">4:12 PM</span></p>
+<button class="btn" type="button">Pick your service and track your car</button></div>
+<div class="out"><p class="b">How long until my car is ready?<span class="t">4:25 PM ✓✓</span></p></div>
+<div class="in"><p class="b">All your car’s details are here ↓<span class="t">4:25 PM</span></p>
+<button class="btn" type="button">Track your car</button></div>
+<p class="nt">Only one auto-reply per visit (service reply)</p>
+<div class="out"><p class="b">And can you shine the tyres too?<span class="t">4:27 PM ✓✓</span></p></div>
+<p class="nt">No second reply. The message shows on the staff screen: “Customer sent a message”</p>
+</div>
+<div class="bar"><div class="inp">Type a message</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>شاشة الموظف</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.pg{width:1300px;height:880px;box-sizing:border-box;display:flex;flex-direction:column;background:#F5F6F6;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;overflow:hidden;color:#1A1A1A}
+.hd{background:#008069;color:#fff;padding:16px 24px;display:flex;justify-content:space-between;align-items:center}
+.nm{font-weight:700;font-size:21px;margin:0}
+.sub{font-size:13px;color:#E3F7EF;margin:2px 0 0}
+.add{font-family:inherit;font-size:15px;font-weight:700;background:#fff;color:#005C4B;border:0;border-radius:10px;padding:10px 18px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px 24px 0}
+.sc{background:#fff;border-radius:12px;padding:10px 16px}
+.sc p{margin:0;font-size:13px;color:#41525D}
+.sc b{display:block;font-size:22px;font-weight:700;color:#1A1A1A}
+.cols{flex:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:14px 24px;min-height:0}
+.col{background:#E9EDEF;border-radius:14px;padding:10px;display:flex;flex-direction:column;gap:10px;min-height:0;overflow:hidden}
+.ch{font-weight:700;font-size:16px;margin:2px 4px;display:flex;justify-content:space-between}
+.ch span{background:#fff;border-radius:10px;padding:0 10px;font-size:14px}
+.c-wait .ch{color:#6B4E00}.c-wash .ch{color:#1F4D99}.c-ready .ch{color:#065F25}.c-done .ch{color:#41525D}
+.k{background:#fff;border-radius:12px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.pl{font-weight:700;font-size:16px;margin:0}
+.ds{font-size:13px;color:#41525D;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tg{font-size:12px;font-weight:600;border-radius:8px;padding:2px 8px;background:#F0F2F5;color:#41525D}
+.tg.b{background:#EAF1FC;color:#1F4D99}.tg.o{background:#FFF1E0;color:#7A3E00}.tg.g{background:#E6F6EC;color:#065F25}.tg.r{background:#FDECEC;color:#A11A1A}
+.row{display:flex;gap:6px}
+.bt{flex:1;font-family:inherit;font-size:14px;font-weight:700;border-radius:10px;padding:8px;border:0;background:#008069;color:#fff}
+.bt.s{background:#fff;color:#1A1A1A;border:1px solid #9AA5AB}
+.lg{display:flex;background:rgba(255,255,255,.16);border-radius:10px;padding:3px;gap:2px}
+.lg button{font-family:inherit;font-size:14px;font-weight:600;border:0;border-radius:8px;padding:6px 12px;background:transparent;color:#fff}
+.lg button[aria-pressed="true"]{background:#fff;color:#005C4B}
+.hr{display:flex;gap:12px;align-items:center}
+.sel{font-family:inherit;font-size:14px;border:1px solid #B35C00;border-radius:10px;padding:7px 10px;background:#fff;color:#1A1A1A}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#FFF6D6;border-radius:10px;padding:6px 8px}
+.rw b{font-size:13px;color:#5C4400}
+.rw button{font-family:inherit;font-size:13px;font-weight:700;border:1px solid #B88A00;background:#fff;color:#5C4400;border-radius:8px;padding:6px 10px}
+.msg{display:flex;align-items:center;gap:6px;font-size:13px;color:#1F4D99;font-weight:600}
+.sm{flex:1;font-family:inherit;font-size:13px;font-weight:600;border-radius:8px;padding:6px;background:#fff;color:#1A1A1A;border:1px solid #C9D1D5}
+.sm.w{color:#A11A1A;border-color:#E5B4B4}
+.ft{background:#FFF6D6;color:#5C4400;font-size:14px;padding:10px 24px;margin:0;text-align:center}
+</style>
+</helmet>
+<div class="pg" dir="rtl">
+<div class="hd"><div><p class="nm">شاشة الموظف: مغسلة النخبة</p><p class="sub">فرع النرجس • الثلاثاء</p></div><div class="hr"><div class="lg" role="group" aria-label="لغة الشاشة"><button type="button" aria-pressed="true">عربي</button><button type="button" aria-pressed="false" lang="en">English</button></div><button class="add" type="button">+ تسجيل سيارة يدوي</button></div></div>
+<div class="stats">
+<div class="sc"><p>في المحل الحين</p><b>6</b></div>
+<div class="sc"><p>سُلّمت اليوم</p><b>12</b></div>
+<div class="sc"><p>جاهزة وما دُفعت</p><b>1</b></div>
+<div class="sc"><p>دخل اليوم</p><b>455 ريال</b></div>
+</div>
+<div class="cols">
+<div class="col c-wait"><p class="ch">في الانتظار<span>3</span></p>
+<div class="k"><p class="pl">د ه و 5521</p><p class="ds">خارجي • 20 ريال</p><div class="tags"><span class="tg">ينتظر من 18 د</span><span class="tg g">الخدمة اختارها العميل</span></div><div class="rw"><b>مكافأة: غسيل خارجي مجاني (السعر يصير 0)</b><button type="button">استخدم الغسلة المجانية</button></div><div class="row"><button class="sm" type="button">غيّر الخدمة</button><button class="sm" type="button">صحّح اللوحة</button><button class="sm w" type="button">شيل</button></div><button class="bt" type="button">ابدأ الغسيل</button></div>
+<div class="k"><p class="pl">ح ط ي 7730</p><p class="ds">لوحة جديدة، العميل سجّلها</p><div class="tags"><span class="tg o">ما اختار خدمة: اختر</span></div><label class="ds" for="sv7730">الخدمة</label><select class="sel" id="sv7730"><option>اختر الخدمة</option><option>خارجي • 20 ريال</option><option>داخلي وخارجي • 35 ريال</option><option>تلميع • 120 ريال</option></select><div class="row"><button class="sm w" type="button">شيل من الطابور</button></div><button class="bt s" type="button">ابدأ الغسيل</button></div>
+<div class="k"><p class="pl">ر س ص 1102</p><p class="ds">خارجي • 20 ريال</p><div class="tags"><span class="tg o">ما مسح الكود: وصله تنبيه</span></div><div class="row"><button class="sm" type="button">غيّر الخدمة</button><button class="sm" type="button">صحّح اللوحة</button><button class="sm w" type="button">شيل</button></div><button class="bt s" type="button">ابدأ الغسيل</button></div>
+</div>
+<div class="col c-wash"><p class="ch">قيد الغسيل<span>2</span></p>
+<div class="k"><p class="pl">أ ب ج 1234</p><p class="ds">داخلي وخارجي • 35 ريال</p><div class="tags"><span class="tg">من 14 د</span><span class="tg">الخدمة مقفلة بعد البدء</span></div><p class="msg" style="margin:0"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#1F4D99" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>العميل كتب رسالة: «كم باقي؟»</p><div class="row"><button class="sm" type="button">صحّح اللوحة</button><button class="sm w" type="button">شيل (بتأكيد)</button></div><button class="bt" type="button">جاهزة</button></div>
+<div class="k"><p class="pl">ك ل م 9081</p><p class="ds">تلميع • 120 ريال</p><div class="tags"><span class="tg g">الخدمة اختارها العميل</span></div><button class="bt" type="button">جاهزة</button></div>
+</div>
+<div class="col c-ready"><p class="ch">جاهزة<span>1</span></p>
+<div class="k"><p class="pl">س ع ف 4410</p><p class="ds">داخلي وخارجي • 35 ريال</p><div class="tags"><span class="tg">بمشي وأرجع</span><span class="tg g">العميل تبلّغ</span></div><div class="row"><button class="bt s" type="button">دُفعت: كاش</button><button class="bt s" type="button">دُفعت: شبكة</button></div><div class="row"><button class="sm w" type="button">شيل (بتأكيد)</button></div></div>
+</div>
+<div class="col c-done"><p class="ch">سُلّمت اليوم<span>12</span></p>
+<div class="k"><p class="pl">ق ر ش 2231</p><p class="ds">35 ريال • شبكة • قبل دقيقتين</p><div class="row"><button class="sm" type="button">تراجع أو غيّر طريقة الدفع (باقي 8 د، والختم ينسحب لو تراجعت)</button></div></div>
+<div class="k"><p class="pl">ب ت ث 6640</p><p class="ds">20 ريال • كاش</p></div>
+<p class="ds" style="text-align:center">+ 10 سيارات</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1300,"height":880}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

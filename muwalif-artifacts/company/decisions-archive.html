@@ -1,0 +1,114 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>أرشيف قرارات وصيد</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* Read-only archive of the decisions the CEO took on the old company board (decision 37, 4 Dec 2026). */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#10201b,#e8f1ec);--mute:light-dark(#55665f,#9db3a9);--line:light-dark(#dfe7e3,#24332d);--card:light-dark(#f4f8f6,#16221d);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--ok:light-dark(#1d7a4c,#5fd39a);--warn:light-dark(#a35a00,#f3b25c)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,44px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin-inline:auto}
+.hero{background:var(--green);color:#fff}
+h1,h2{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(28px,4.4vw,42px)}
+.sub{color:var(--lime);margin:.5rem 0 0;max-width:62ch}
+.sub a{color:#fff}
+.counts{display:flex;flex-wrap:wrap;gap:24px;margin-top:22px}
+.count b{display:block;font:700 clamp(26px,3.6vw,38px)/1 "Readex Pro",sans-serif;font-variant-numeric:tabular-nums}
+.count span{font-size:14px;color:var(--lime)}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px}
+.filters button{font:inherit;font-size:15px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:8px 12px;min-height:40px;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.ap{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.ap h3{margin:0;font-size:17px;line-height:1.4}
+.meta{font-size:14px;color:var(--mute)}
+.ans{font-size:15px;background:var(--bg);border-radius:8px;padding:8px 10px;border:1px solid var(--line)}
+details{font-size:15px}
+details summary{cursor:pointer;color:var(--mute)}
+.chip{display:inline-block;font-size:13px;font-weight:500;border-radius:99px;padding:2px 10px;white-space:nowrap}
+.c-approved{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+.c-rejected{background:color-mix(in srgb,var(--coral) 18%,transparent);color:light-dark(#a3301f,#ff9b8a)}
+.c-later{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.empty{color:var(--mute);padding:16px;border:1px dashed var(--line);border-radius:12px}
+.status{font-size:14px;color:var(--mute);margin-top:16px}
+@media(max-width:600px){.list{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div dir="rtl" lang="ar">
+<header class="band hero"><div class="wrap">
+  <h1>أرشيف قرارات شركة وصيد</h1>
+  <p class="sub">دي ردودك على كروت اللوحة لحد 4 ديسمبر 2026 (موافق، مرفوض، بعدين)، للقراءة بس. من النهارده القرارات والملخصات بتوصلك في محادثة المشروع (القرار 37). ونسخة من سجل القرارات في <a href="https://docs.google.com/spreadsheets/d/16r49T6ulgw6mOxu7RixIud3xHEaayKypIBKkgpUW7JA/edit">شيت القرارات</a>. واللي قلت عليه «بعدين» محمود هيرجعلك بيه في الشات لما ييجي وقته.</p>
+  <div class="counts">
+    <div class="count"><b id="nAll">–</b><span>قرار في الأرشيف</span></div>
+    <div class="count"><b id="nYes">–</b><span>موافق</span></div>
+    <div class="count"><b id="nNo">–</b><span>مرفوض</span></div>
+  </div>
+</div></header>
+
+<main class="band"><div class="wrap">
+  <div class="filters" id="filter">
+    <button data-f="all" aria-pressed="true">الكل</button>
+    <button data-f="approved" aria-pressed="false">موافق</button>
+    <button data-f="rejected" aria-pressed="false">مرفوض</button>
+    <button data-f="later" aria-pressed="false">بعدين</button>
+  </div>
+  <div class="list" id="list"><div class="empty">بيحمّل…</div></div>
+  <p class="status" id="status"></p>
+</div></main>
+</div>
+
+<script>
+{
+const AP = {approved:['موافق','c-approved'], rejected:['مرفوض','c-rejected'], later:['بعدين','c-later']};
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = iso => { const d = new Date(iso); return isNaN(d) ? '' : d.toLocaleString('ar-EG',{day:'numeric',month:'long',hour:'numeric',minute:'2-digit',timeZone:'Asia/Riyadh'}); };
+const n = x => x.toLocaleString('ar-EG');
+let rows = [], f = 'all';
+const setStatus = t => document.getElementById('status').textContent = t;
+
+function render(){
+  document.getElementById('nAll').textContent = n(rows.length);
+  document.getElementById('nYes').textContent = n(rows.filter(r => r.status==='approved').length);
+  document.getElementById('nNo').textContent = n(rows.filter(r => r.status==='rejected').length);
+  const list = rows.filter(r => f==='all' || r.status===f);
+  const el = document.getElementById('list');
+  if (!list.length){ el.innerHTML = '<div class="empty">مفيش قرارات هنا.</div>'; return; }
+  el.innerHTML = list.map(a => {
+    const st = AP[a.status];
+    return `<article class="ap">
+      <div class="meta"><span class="chip ${st[1]}">${st[0]}</span>${a.answeredAt ? ' · ' + esc(fmt(a.answeredAt)) : ''}</div>
+      <h3>${esc(a.title)}</h3>
+      ${a.note ? `<div class="ans"><b>ردك:</b> ${esc(a.note)}</div>` : ''}
+      ${a.rec ? `<div class="meta">توصية محمود وقتها: ${esc(a.rec)}</div>` : ''}
+      ${a.why ? `<details><summary>السبب</summary>${esc(a.why)}</details>` : ''}
+    </article>`;
+  }).join('');
+}
+
+document.getElementById('filter').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  f = b.dataset.f;
+  document.querySelectorAll('#filter button').forEach(x => x.setAttribute('aria-pressed', x===b));
+  render();
+});
+
+(async () => {
+  const timer = setTimeout(() => setStatus('البيانات اتأخرت. جرّب تفتح الصفحة تاني.'), 10000);
+  let db = null;
+  try { db = await window.claude?.use('db'); } catch(e){ db = null; }
+  if (!db){ clearTimeout(timer); setStatus('البيانات مش متاحة هنا. افتح الصفحة وإنت مسجّل دخول على claude.ai.'); document.getElementById('list').innerHTML=''; return; }
+  db.collection('approvals').onSnapshot(s => {
+    clearTimeout(timer);
+    rows = s.docs.map(d => ({id:d.id, ...d.data()})).filter(r => AP[r.status])
+      .sort((a,b) => String(b.answeredAt||'').localeCompare(String(a.answeredAt||'')));
+    render();
+  }, e => { clearTimeout(timer); setStatus('خطأ في التحميل: ' + (e?.message||'')); });
+})();
+}
+</script>
+
+</body></html>

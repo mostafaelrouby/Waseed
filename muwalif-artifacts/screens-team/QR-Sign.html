@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ar">
+<head>
+<meta charset="utf-8">
+<title>ملصق QR عند المدخل</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+.po{width:600px;height:850px;box-sizing:border-box;display:flex;flex-direction:column;background:#FFFFFF;font-family:'IBM Plex Sans Arabic',sans-serif;direction:rtl;overflow:hidden;color:#1A1A1A}
+.top{background:#008069;color:#fff;padding:28px 40px 24px;display:flex;flex-direction:column;gap:4px}
+.shop{margin:0;font-size:20px;font-weight:600;color:#E3F7EF}
+.h1{margin:0;font-size:46px;line-height:1.25;font-weight:700}
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;gap:22px;padding:28px 40px}
+.qr{width:260px;height:260px;box-sizing:border-box;border:3px solid #1A1A1A;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#F5F6F6;color:#41525D;font-size:15px;font-weight:600}
+.steps{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px;width:100%}
+.steps li{display:flex;align-items:center;gap:14px;font-size:19px;line-height:1.45}
+.n{width:38px;height:38px;flex:none;border-radius:50%;background:#D9FDD3;color:#005C4B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:18px}
+.msg{background:#D9FDD3;color:#111B21;border-radius:10px;padding:2px 10px;font-weight:700;white-space:nowrap}
+.ft{background:#F0F2F5;padding:16px 40px;display:flex;justify-content:space-between;align-items:center;font-size:15px;color:#41525D}
+.ft b{color:#1A1A1A}
+</style>
+</helmet>
+<div class="po" dir="rtl">
+<div class="top"><p class="shop">مغسلة النخبة • فرع النرجس</p><h1 class="h1">امسح الكود وخذ دورك</h1></div>
+<div class="mid">
+<div class="qr" role="img" aria-label="مكان كود QR الخاص بالفرع"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#41525D" stroke-width="1.5" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2M20 14v2"/></svg>كود QR الفرع (N01)</div>
+<ol class="steps">
+<li><span class="n">1</span><span>افتح كاميرا جوالك وامسح الكود</span></li>
+<li><span class="n">2</span><span>تنفتح محادثة المغسلة في واتساب برسالة جاهزة <span class="msg">وصلت N01</span>، اضغط إرسال</span></li>
+<li><span class="n">3</span><span>يوصلك رقم دورك ورابط تختار منه الخدمة وتتابع سيارتك</span></li>
+</ol>
+</div>
+<div class="ft"><span>ما عندك واتساب؟ <b>كلّم الموظف ويسجّلك</b></span><span>بخدمة موالف</span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":600,"height":850}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
