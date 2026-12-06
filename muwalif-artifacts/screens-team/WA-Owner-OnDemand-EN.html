@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>On-demand report (EN)</title>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&amp;display=swap">
+<style>
+body{margin:0}
+a{color:#027EB5}a:hover{color:#015A82}
+.ph{width:390px;height:844px;box-sizing:border-box;display:flex;flex-direction:column;background:#EFEAE2;font-family:'IBM Plex Sans Arabic',sans-serif;direction:ltr;overflow:hidden}
+.hd{background:#008069;color:#fff;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.av{width:40px;height:40px;border-radius:50%;background:#D1F4E8;color:#005C4B;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:15px}
+.nm{font-weight:700;font-size:17px;margin:0}
+.sub{font-size:12px;color:#E3F7EF;margin:0}
+.chat{flex:1;padding:14px 12px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
+.day{align-self:center;background:#fff;color:#54656F;font-size:12px;padding:3px 10px;border-radius:8px}
+.in{align-self:flex-start;width:310px;display:flex;flex-direction:column;gap:2px}
+.out{align-self:flex-end;max-width:300px;display:flex;flex-direction:column;gap:2px}
+.b{background:#fff;border-radius:10px;padding:10px 12px 6px;font-size:15px;line-height:1.6;color:#111B21;margin:0}
+.out .b{background:#D9FDD3;padding:8px 10px 5px}
+.t{display:block;font-size:11px;color:#54656F;text-align:right;margin-top:2px}
+.h{display:block;font-weight:700;font-size:16px;margin:2px 0 8px}
+.rows{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.rows li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid #EEF1F2;padding-bottom:6px}
+.rows b{font-weight:700}
+.ps{display:block;font-size:13px;color:#41525D;margin-top:8px}
+.bar{background:#F0F2F5;padding:10px 14px}
+.inp{background:#fff;border-radius:20px;padding:9px 14px;color:#54656F;font-size:14px}
+</style>
+</helmet>
+<div class="ph" dir="ltr">
+<div class="hd"><div class="av" aria-hidden="true">ن</div><div><p class="nm">مغسلة النخبة reports</p><p class="sub">From Muwalif • Owner only</p></div></div>
+<div class="chat">
+<span class="day">Today</span>
+<div class="out"><p class="b">report<span class="t">2:15 PM ✓✓</span></p></div>
+<div class="in"><div class="b"><span class="h">Today’s numbers so far (2:15 PM)</span>
+<p class="rtx" style="margin:0;white-space:normal">Cars: 9<br>Income: 310 SAR (cash 130 / card 180)<br>Ready but not paid: 1<br>Stamps today: 7<br>Free washes used: 1</p>
+<span class="ps">Your full report arrives at 11 PM.</span>
+<span class="t">2:15 PM</span></div></div>
+</div>
+<div class="bar"><div class="inp">Type a message</div></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

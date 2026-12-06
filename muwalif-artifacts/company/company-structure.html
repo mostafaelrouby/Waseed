@@ -1,0 +1,113 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>هيكل شركة وصيد</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;700&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: an org chart pinned in the company's operations room
+   IDEA the same deep-green board as the company board: one chain of command, teams as columns
+   PICTURE the tree itself: owner → GM → five team columns, product team with its two reports
+   COLOUR deep green #00463c, white, lime-white, coral for the owner mark
+   TYPE Readex Pro display + IBM Plex Sans Arabic text
+   LAYOUT green band with title + owner + GM; teams as five columns on laptop, two at 720, one on phone */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1714);--ink:light-dark(#10201b,#e8f1ec);--mute:light-dark(#55665f,#9db3a9);--line:light-dark(#c9d6d0,#2c3f37);--card:light-dark(#f4f8f6,#16221d);--green:#00463c;--lime:#e6f5c8;--coral:#ff6f59;--new:light-dark(#1d7a4c,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;margin:0;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,48px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin-inline:auto}
+.hero{background:var(--green);color:#fff;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 2.2rem);padding-bottom:0}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+h1{font-size:clamp(30px,4.6vw,46px)}
+.sub{color:var(--lime);margin:.4rem 0 0;max-width:62ch}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 32px;align-items:end}
+.date{color:var(--lime);font-size:14px;white-space:nowrap}
+.chain{display:flex;flex-direction:column;align-items:center;margin-top:28px}
+.boss{background:#fff;color:#10201b;border-radius:12px;padding:12px 20px;text-align:center;min-width:min(320px,100%);box-shadow:0 0 0 3px rgba(255,255,255,.25)}
+.boss b{display:block;font:700 20px/1.3 "Readex Pro",sans-serif}
+.boss span{font-size:14px;color:#55665f}
+.boss.owner{border-top:5px solid var(--coral)}
+.boss.gm{background:var(--lime)}
+.v{width:3px;height:22px;background:rgba(255,255,255,.55)}
+.v.last{height:30px}
+.teams{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;position:relative;padding-top:22px}
+.teams::before{content:"";position:absolute;top:0;inset-inline:10%;height:3px;background:var(--line)}
+.team{position:relative;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.team::before{content:"";position:absolute;top:-23px;inset-inline-start:50%;width:3px;height:22px;background:var(--line)}
+.team h2{font-size:17px;color:var(--mute);font-weight:500}
+.p{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.p .n{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums}
+.p b{display:block;font-size:17px;line-height:1.35}
+.p .who{font-size:15px}
+.p .note{font-size:13px;color:var(--mute);margin-top:4px}
+.p.lead{border-inline-start:4px solid var(--green)}
+.p.ext{border-style:dashed;background:transparent}
+.sub-list{border-inline-start:3px solid var(--line);margin-inline-start:14px;padding-inline-start:12px;display:flex;flex-direction:column;gap:10px}
+.tag{display:inline-block;font-size:12px;font-weight:500;border-radius:99px;padding:1px 8px;margin-inline-start:4px;vertical-align:middle;background:color-mix(in srgb,var(--new) 18%,transparent);color:var(--new)}
+.tag.tmp{background:color-mix(in srgb,var(--coral) 16%,transparent);color:light-dark(#a3301f,#ff9b8a)}
+.side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:1px solid var(--line);padding-top:20px}
+.side h3{font-size:18px;margin-bottom:6px}
+.side p{margin:0;font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.teams{grid-template-columns:repeat(2,minmax(0,1fr))}.teams::before,.team::before{display:none}.side{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.teams{grid-template-columns:minmax(0,1fr)}.top{grid-template-columns:minmax(0,1fr)}}
+</style>
+
+<div dir="rtl" lang="ar">
+<header class="band hero"><div class="wrap">
+  <div class="top">
+    <div>
+      <h1>هيكل شركة وصيد</h1>
+      <p class="sub">مين بيرفع لمين. مالك واحد، ومدير عام افتراضي، و10 موظفين افتراضيين شغالين على موالف بس.</p>
+    </div>
+    <div class="date">محدّث 5 ديسمبر 2026 · حتى القرار 44</div>
+  </div>
+  <div class="chain">
+    <div class="boss owner"><b>البشمهندس مصطفى</b><span>الرئيس التنفيذي والمالك الوحيد (القرار 25)</span></div>
+    <div class="v"></div>
+    <div class="boss gm"><b>محمود الروبي</b><span>المدير العام الافتراضي · بيوزع الشغل ويرفع القرارات</span></div>
+    <div class="v last"></div>
+  </div>
+</div></header>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="teams">
+    <div class="team">
+      <h2>المنتج</h2>
+      <div class="p lead"><span class="n">09</span><b>محمد الجزائرلي</b><div class="who">مدير منتج موالف</div><div class="note">الأولويات، خطة البناء، قبول الميزات</div></div>
+      <div class="sub-list">
+        <div class="p"><span class="n">01</span><b>هاجر</b><div class="who">محلل المنتج والمواصفات</div><div class="note">المواصفات ورحلة العميل</div></div>
+        <div class="p"><span class="n">10</span><b>محمد حسن أوسكار</b><div class="who">مصمم UI/UX</div><div class="note">الشاشات على Claude Artifacts</div></div>
+      </div>
+    </div>
+    <div class="team">
+      <h2>السوق والنمو</h2>
+      <div class="p"><span class="n">05</span><b>سامح العطار</b><div class="who">مسؤول اكتشاف العملاء والمبيعات</div><div class="note">المقابلات واختبار QR والمنافسين واختبار الصالونات، ومغسلة التجربة وقائمة الانتظار (اندمج فيه 02، القرار 43)</div></div>
+      <div class="p"><span class="n">04</span><b>إسلام منعم</b><div class="who">مسؤول التسويق والسوشيال ميديا</div><div class="note">صفحة المغاسل المصحّحة، مواد التجنيد، السوشيال ميديا (كل نشر باعتمادك)</div></div>
+    </div>
+    <div class="team">
+      <h2>الفلوس والقانون</h2>
+      <div class="p"><span class="n">03</span><b>أحمد رضا</b><div class="who">المدير المالي</div><div class="note">الأسعار، أسعار واتساب، التسرب</div></div>
+      <div class="p"><span class="n">07</span><b>محمد حميدة</b><div class="who">القانوني والامتثال</div><div class="note">تحضير فقط، والتأكيد من محامٍ أو محاسب</div></div>
+    </div>
+    <div class="team">
+      <h2>التقنية</h2>
+      <div class="p"><span class="n">06</span><b>رنا</b><div class="who">الاتصال التقني وضمان الجودة</div><div class="note">بيختبر شغل الفريق الخارجي على M1–M11، وبيتأكد إنك أدمن على كل الحسابات</div></div>
+      <div class="p"><span class="n">11</span><b>محمد الفيومي <span class="tag">جديد</span></b><div class="who">معماري الحلول (Solution Architect)</div><div class="note">بيراجع تصميم موالف التقني قبل البناء، ويرفع لمحمد الجزائرلي والمدير العام (القرار 42)</div></div>
+      <div class="p ext"><span class="n">خارج الشركة</span><b>الفريق الخارجي</b><div class="note">بيبني موالف (القرار 38). مش موظف افتراضي</div></div>
+    </div>
+    <div class="team">
+      <h2>الناس</h2>
+      <div class="p"><span class="n">08</span><b>سارة</b><div class="who">الموارد البشرية</div><div class="note">ملفات الأدوار، وتجهيز أول تعيين بشري</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap side">
+  <div><h3>الأسماء</h3><p>كل الأسماء اختارها البشمهندس مصطفى (القراران 40 و42). من القرار 43: إسلام منعم للتسويق والسوشيال ميديا بس، وبحث السوق انتقل لسامح. ودور «مدير النمو» مؤجل.</p></div>
+  <div><h3>الشغل البشري</h3><p>مافيش شركاء (القرار 25)، والأدوار 04 و05 و06 بقت موظفين افتراضيين دائمين (القرار 44). أي شغل بشري فيها (الزيارات والمكالمات ونشر الموقع) هو اللي بيعمله أو يختار مين. الكود عند الفريق الخارجي (القرار 38).</p></div>
+  <div><h3>المراجع المنفصل</h3><p>مش موظف في الهيكل. كل مخرج بيوصل للبشمهندس مصطفى بيراجعه وكيل جديد كل مرة، علشان يفضل مستقل.</p></div>
+</div></section>
+</div>
+
+</body></html>

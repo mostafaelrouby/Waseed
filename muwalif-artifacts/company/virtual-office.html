@@ -1,0 +1,593 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>مكتب وصيد الافتراضي</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: the CEO's own office, open every morning
+   IDEA a real office floor seen from above, people at their desks, a command desk beside it
+   PICTURE the live 3D office: rooms, desks, glowing screens, people walking and typing
+   COLOUR warm wood floor and white walls in the scene; panel on paper with deep green and orange for what needs the CEO
+   TYPE Readex Pro headings, IBM Plex Sans Arabic text
+   LAYOUT laptop: scene fills the left, command panel 410px on the right; phone: scene 56% on top, panel below */
+:root{color-scheme:light dark;--bg:light-dark(#f5f1e6,#10171a);--paper:light-dark(#fffdf6,#172126);--ink:light-dark(#14232b,#e9efe9);--soft:light-dark(#5b6a70,#9fb0b3);--line:light-dark(#ddd5c2,#2b3a40);--green:light-dark(#0e6b50,#3fc495);--greenbg:light-dark(#dcefe6,#123a2f);--orange:light-dark(#c4561b,#ff9a5c);--orangebg:light-dark(#fbe3d3,#3d2416)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.55 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Readex Pro","IBM Plex Sans Arabic",sans-serif;line-height:1.15;margin:0}
+.app{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 410px;grid-template-rows:minmax(0,1fr)}
+.stage{position:relative;overflow:hidden;background:#cfd8d6}
+#gl{position:absolute;inset:0}
+#gl canvas{display:block;width:100%!important;height:100%!important;touch-action:none}
+.labels{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.tag{position:absolute;transform:translate(-50%,-100%);pointer-events:auto;cursor:pointer;background:rgba(255,253,246,.94);color:#14232b;border-radius:8px;padding:3px 9px;font-size:13px;line-height:1.3;white-space:nowrap;box-shadow:0 1px 3px rgba(0,0,0,.25);text-align:center;border:0;font-family:inherit}
+.tag b{font-family:"Readex Pro";font-weight:500;font-size:13px}
+.tag small{display:block;font-size:12px;color:#5b6a70;max-width:180px;overflow:hidden;text-overflow:ellipsis}
+.tag.busy{background:#fff1e6}
+.tag.busy small{color:#b04a12}
+.tag.done small{color:#0e6b50}
+.tag.sel{outline:2px solid #0e6b50}
+.hud{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));right:12px;left:12px;display:flex;justify-content:space-between;align-items:start;gap:8px;pointer-events:none}
+.hud>*{pointer-events:auto}
+.title{background:rgba(255,253,246,.94);color:#14232b;border-radius:10px;padding:8px 14px}
+.title h1{font-size:20px}
+.title p{margin:0;font-size:13px;color:#5b6a70}
+.views{display:flex;gap:6px;flex-wrap:wrap;justify-content:end}
+.vbtn{appearance:none;border:0;background:rgba(255,253,246,.94);color:#14232b;font:inherit;font-size:13px;border-radius:8px;padding:0 10px;min-height:36px;cursor:pointer}
+.vbtn:hover{background:#fff}
+.vbtn.inst{background:#0e6b50;color:#fff;font-weight:600}
+.nogl{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:24px;color:#14232b}
+.panel{background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0}
+.cmd{padding:14px 16px;border-bottom:1px solid var(--line)}
+.cmd h2{font-size:18px;margin-bottom:8px}
+.row{display:flex;gap:8px;align-items:center;margin-bottom:8px}
+.row label{font-size:14px;color:var(--soft);white-space:nowrap}
+select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:1.5px solid var(--line);border-radius:10px}
+select{flex:1;min-height:40px;padding:0 8px}
+textarea{width:100%;resize:none;height:70px;padding:8px 10px}
+textarea:focus,select:focus{outline:none;border-color:var(--green)}
+.btn{appearance:none;font:inherit;font-weight:600;border:0;border-radius:10px;padding:0 16px;min-height:42px;background:var(--green);color:var(--paper);cursor:pointer}
+.btn:disabled{opacity:.5;cursor:default}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--ink);font-weight:500}
+.btn.sm{min-height:34px;font-size:13.5px;padding:0 10px}
+.hint{font-size:12.5px;color:var(--soft);margin:6px 0 0}
+.tabs{display:flex;border-bottom:1px solid var(--line)}
+.tabs button{flex:1;appearance:none;border:0;background:none;font:inherit;font-weight:600;color:var(--soft);padding:10px;cursor:pointer;border-bottom:3px solid transparent}
+.tabs button[aria-selected=true]{color:var(--green);border-bottom-color:var(--green)}
+.body{flex:1;overflow-y:auto;padding:12px 16px 20px;min-height:0}
+.emp{display:grid;grid-template-columns:12px 1fr;gap:10px;padding:9px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.emp:hover .en{color:var(--green)}
+.dot{width:12px;height:12px;border-radius:50%;margin-top:5px}
+.en{font-family:"Readex Pro";font-weight:500}
+.es{font-size:13.5px;color:var(--soft)}
+.es.busy{color:var(--orange)}
+.order{border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.order h3{font-size:15px;font-family:inherit;font-weight:600;line-height:1.4}
+.meta{font-size:12.5px;color:var(--soft);margin:2px 0 6px}
+.task{border-top:1px dashed var(--line);padding:7px 0;font-size:14px}
+.task .st{font-size:12.5px;border-radius:4px;padding:0 6px;background:var(--greenbg);color:var(--green);white-space:nowrap}
+.task .st.w{background:var(--orangebg);color:var(--orange)}
+.draft{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--bg);border-radius:8px;padding:8px 10px;margin-top:6px;font-size:14px;max-height:280px;overflow-y:auto}
+details summary{cursor:pointer;color:var(--green);font-size:13.5px;margin-top:4px}
+.back{appearance:none;border:0;background:none;color:var(--green);font:inherit;cursor:pointer;padding:0;margin-bottom:8px}
+.who h3{font-size:20px}
+.who p{margin:2px 0 8px;color:var(--soft);font-size:14px}
+.msgs{display:flex;flex-direction:column;gap:8px;margin:10px 0}
+.m{max-width:90%;padding:8px 11px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;font-size:14.5px}
+.m.u{align-self:flex-start;background:var(--greenbg)}
+.m.a{align-self:flex-end;background:var(--bg);border:1px solid var(--line)}
+.m.sys{align-self:center;color:var(--soft);font-size:13px;text-align:center}
+.empty{color:var(--soft);font-size:14px;padding:16px 0}
+@media(max-width:600px){.tag{padding:2px 6px}.tag small{display:none}.tag b{font-size:11.5px}.vbtn{min-height:32px;font-size:12px}}
+@media(max-width:860px){body{overflow:auto}.app{height:auto;grid-template-columns:minmax(0,1fr);grid-template-rows:auto}.stage{height:56svh;min-height:340px}.panel{border-right:0;border-top:1px solid var(--line)}.body{overflow:visible}.title h1{font-size:17px}.title p{display:none}}
+/* dashboard */
+.dash{position:fixed;inset:0;z-index:30;background:var(--bg);overflow-y:auto;padding-top:env(safe-area-inset-top,0px)}
+.dwrap{max-width:1180px;margin-inline:auto;padding-block:20px 40px;padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.dtop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:12px}
+.dtop h1{font-size:clamp(28px,4vw,40px)}
+.dtop p{margin:4px 0 0;color:var(--soft)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(10em,1fr));gap:10px;margin:18px 0 26px}
+.kpi{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi b{display:block;font-family:"Readex Pro";font-size:30px;line-height:1.1;color:var(--green)}
+.kpi.warn b{color:var(--orange)}
+.kpi span{font-size:14px;color:var(--soft)}
+.dsec{margin-bottom:30px}
+.dsec>h2{font-size:22px;margin-bottom:4px}
+.dsec>.sub{color:var(--soft);font-size:14px;margin:0 0 12px}
+.ap{background:var(--paper);border:1px solid var(--line);border-right:5px solid var(--orange);border-radius:10px;padding:12px 14px;margin-bottom:10px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start}
+.ap.done{border-right-color:var(--green);opacity:.85}
+.ap h3{font-size:16px;font-family:inherit;font-weight:600;line-height:1.45}
+.ap .why{font-size:14px;color:var(--soft);margin-top:2px}
+.ap .rec{font-size:14px;margin-top:4px}
+.ap .rec b{color:var(--green)}
+.ap .who{font-size:12.5px;color:var(--soft);margin-top:4px}
+.ap .acts{display:flex;flex-direction:column;gap:6px;min-width:150px}
+.ap .ans{font-size:13.5px;color:var(--green);font-weight:600}
+@media(max-width:640px){.ap{grid-template-columns:minmax(0,1fr)}.ap .acts{flex-direction:row;flex-wrap:wrap;min-width:0}}
+.staff{width:100%;border-collapse:collapse;background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.staff th{text-align:right;font-size:13px;color:var(--soft);font-weight:500;padding:8px 12px;border-bottom:1px solid var(--line)}
+.staff td{padding:10px 12px;border-bottom:1px solid var(--line);font-size:14.5px;vertical-align:top}
+.staff td:first-child{white-space:nowrap;font-family:"Readex Pro";font-weight:500}
+.staff .busy{color:var(--orange);font-weight:600}
+.staff .wait{color:var(--orange);font-size:13px}
+.cols2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+@media(max-width:820px){.cols2{grid-template-columns:minmax(0,1fr)}}
+.list{list-style:none;margin:0;padding:0;background:var(--paper);border:1px solid var(--line);border-radius:10px}
+.list li{padding:9px 14px;border-bottom:1px solid var(--line);font-size:14.5px;display:grid;grid-template-columns:auto 1fr;gap:10px}
+.list li:last-child{border-bottom:0}
+.list .w{color:var(--soft);font-size:13px;white-space:nowrap}
+.tobtn{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));left:12px;z-index:5}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:6px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 12px;display:flex;gap:10px}.stack td::before{content:attr(data-l);color:var(--soft);min-width:4.5em;font-size:13px}}
+</style>
+
+<div class="dash" id="dash"><div class="dwrap">
+  <div class="dtop"><div><h1>لوحة اليوم</h1><p id="dstamp">آخر تحديث: …</p></div><button class="btn" id="toOffice" type="button">ادخل المكتب 3D</button></div>
+  <div class="kpis" id="kpis"></div>
+  <section class="dsec"><h2>مستني موافقتك</h2><p class="sub">ردّك بيتحفظ هنا، ومحمود بيقراه أول ما تكلمه في المشروع أو في التحديث الجاي، وبعدها يسجّله.</p><div id="aps"></div><details id="laterbox" hidden style="margin-top:6px"><summary id="latersum"></summary><div id="aplater" style="margin-top:10px"></div></details></section>
+  <section class="dsec"><h2>الفريق بيعمل إيه</h2><p class="sub">حسب آخر تحديث من محمود (مش مباشر)، ومعاه أوامرك الشغّالة من المكتب.</p><div style="overflow-x:auto"><table class="staff stack"><thead><tr><th>الموظف</th><th>دلوقتي</th><th>الجاي</th></tr></thead><tbody id="staffrows"></tbody></table></div></section>
+  <section class="dsec cols2">
+    <div><h2 style="font-size:22px;margin-bottom:10px">الأسبوع ده</h2><ul class="list" id="week"></ul></div>
+    <div><h2 style="font-size:22px;margin-bottom:10px">اللي حصل مؤخراً</h2><ul class="list" id="activity"></ul></div>
+  </section>
+  <section class="dsec"><h2>أوامرك من المكتب</h2><p class="sub">المسودات جاهزة جوه المكتب. محمود بيكمّلها لما توصله في محادثة المشروع.</p><ul class="list" id="myorders"></ul></section>
+  <section class="dsec"><h2>مواضيع مستنية ردّك في المشروع</h2><p class="sub">محادثات مفتوحة في المشروع وقفت على سؤال ليك.</p><ul class="list" id="topics"></ul></section>
+  <p class="hint" id="dnote"></p>
+</div></div>
+<div class="app">
+  <div class="stage">
+    <div id="gl"></div>
+    <div class="labels" id="labels"></div>
+    <div class="hud">
+      <div class="title"><h1>مكتب وصيد</h1><p id="sub">اسحب عشان تلف، واضغط على أي موظف تدردش معاه</p></div>
+      <div class="views">
+        <button class="vbtn" id="toDash" type="button" hidden>لوحة اليوم</button>
+        <button class="vbtn inst" id="inst" type="button" hidden>ثبّته على سطح المكتب</button>
+        <button class="vbtn" data-v="all" type="button">المكتب كله</button>
+        <button class="vbtn" data-v="hall" type="button">الصالة</button>
+        <button class="vbtn" data-v="meet" type="button">الاجتماعات</button>
+        <button class="vbtn" data-v="gm" type="button">مكتب محمود</button>
+      </div>
+    </div>
+    <div class="nogl" id="nogl" hidden><p>الجهاز ده مش قادر يعرض المكتب 3D. الدردشة مع الموظفين شغّالة عادي من القائمة.</p></div>
+  </div>
+
+  <aside class="panel">
+    <div class="cmd"><h2>دردش مع الفريق</h2><p class="hint" style="margin:0">اضغط على أي موظف في المكتب أو في القائمة واسأله على طول. الأوامر والقرارات بتروح لمحمود في محادثة المشروع (القرار 37).</p></div>
+    <form class="cmd" id="cmd" hidden>
+      <h2>إدّي أمر</h2>
+      <div class="row"><label for="target">لـ</label><select id="target"></select></div>
+      <textarea id="order" placeholder="مثلاً: جهّزوا كل اللي محتاجينه لأول زيارة مغسلة الأسبوع الجاي"></textarea>
+      <div class="row" style="margin:8px 0 0;justify-content:space-between"><span class="hint" id="cmdhint">محمود بيوزّع الأمر وكل موظف يكتب مسودة قدامك. الاعتماد والتسجيل لما تنسخه لمحمود في محادثة المشروع.</span><button class="btn" id="send">ابعت</button></div>
+    </form>
+    <div class="tabs" role="tablist" hidden>
+      <button role="tab" aria-selected="true" data-t="team" type="button">الفريق دلوقتي</button>
+      <button role="tab" aria-selected="false" data-t="orders" type="button">الأوامر</button>
+    </div>
+    <div class="body" id="body"></div>
+  </aside>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/controls/OrbitControls.js"></script>
+<script>
+{
+/* ---------- data ---------- */
+const T='knowledge/claude/team/';
+const STAFF=[
+ {id:'00',name:'محمود الروبي',title:'المدير العام الافتراضي',c:'#0e6b50',file:'00-general-manager.md',purpose:'بيوزّع الشغل على الفريق ويرفع لك القرارات في محادثة المشروع. هنا في المكتب للأسئلة والدردشة بس.'},
+ {id:'09',name:'محمد الجزائرلي',title:'مدير منتج موالف',c:'#1f4e8c',file:'09-muwalif-product-lead.md',purpose:'يحدد أولويات موالف وخطة البناء، ويقبل الميزات أو يرفضها.'},
+ {id:'01',name:'هاجر',title:'محلل المنتج والمواصفات (تحت مدير المنتج)',c:'#2c5aa0',file:'01-product-manager.md',purpose:'تكتب المواصفات التفصيلية ورحلة العميل بأقل رسائل واتساب.'},
+ {id:'10',name:'محمد حسن أوسكار',title:'مصمم UI/UX (تحت مدير المنتج)',c:'#3a7bd5',file:'10-ui-ux-designer.md',purpose:'الشاشات ونصوص الواجهة على Claude Artifacts.'},
+ {id:'02',name:'إسلام منعم',title:'مسؤول التسويق والسوشيال ميديا',c:'#7a4fa0',file:'04-marketing-content.md',purpose:'نص الموقع المصحّح ومواد التجنيد والسوشيال ميديا ونص رد قائمة الانتظار. كل نشر باعتماد مصطفى، والإعلانات بعد قرار صرف.'},
+ {id:'03',name:'أحمد رضا',title:'المدير المالي',c:'#a07a10',file:'03-cfo.md',purpose:'يتأكد إن كل سعر بيسيب هامش بعد الرسائل والعمولات، ويمسك ملف أسعار واتساب وعدّ التسرب.'},
+ {id:'05',name:'سامح العطار',title:'مسؤول اكتشاف العملاء والمبيعات',c:'#b0306a',file:'05-sales-bd.md',purpose:'دليل المقابلات واختبار QR والمنافسين واختبار الصالونات، ويجنّد مقابلات ديسمبر ويرشّح 3 مغاسل للتجربة من غير وعد بأي شروط.'},
+ {id:'06',name:'رنا',title:'الاتصال التقني وضمان الجودة',c:'#2a7f8a',file:'06-technical-assistant.md',purpose:'يختبر شغل الفريق الخارجي على M1 إلى M11، ويتأكد كل أسبوع إن مصطفى أدمن على كل الحسابات. القبول عند مدير المنتج.'},
+ {id:'07',name:'محمد حميدة',title:'القانوني والامتثال (تحضير فقط)',c:'#55606a',file:'07-legal-compliance.md',purpose:'يجهّز الأسئلة والمسودات، والتأكيد من محامٍ أو محاسب. مش بيدي رأي نهائي.'},
+ {id:'08',name:'سارة',title:'الموارد البشرية',c:'#8a3fb0',file:'08-hr.md',female:1,purpose:'ترتّب الفريق الافتراضي وتجهّز أول تعيين بشري بدون نشر أو صرف.'},
+ {id:'11',name:'محمد الفيومي',title:'معماري الحلول (Solution Architect)',c:'#4a5a8c',file:'11-solution-architect.md',purpose:'يراجع تصميم موالف التقني قبل البناء: قرارات الفريق الخارجي، التكامل مع واتساب، البيانات والأمان، التوسع وتكلفة الاستضافة. ما بيكتبش كود، والاعتماد لمصطفى.'}
+];
+const COMPANY='شركة وصيد: شركة برمجيات ناشئة في السعودية، الرئيس التنفيذي مصطفى. أول منتج «موالف»: المحلات الخدمية الصغيرة تدير شغلها من واتساب (تسجيل وصول وفاتورة، عملاء، ولاء بالأختام 5 والسادسة مجانية، طلب تقييم، تقرير يومي للمالك). الإطلاق في الرياض 1 يناير 2027 مع مغاسل السيارات المستقلة والمتنقلة. الميزانية 5 إلى 10 آلاف ريال شهرياً. مصطفى المالك الوحيد ومفيش شركاء (القرار 25). الكود بيبنيه فريق خارجي (القرار 38). القيود: العميل يبدأ المحادثة بمسح QR، ورسالتان صادرتان فقط لكل زيارة، والتسعير للمحل حسب عدد السيارات (79/129/179). لا توسّع ولا شغل للمرحلة الثانية قبل قرار الرئيس التنفيذي. القرار 37: المكتب الافتراضي للدردشة مع الموظفين بس (أسئلة ومسودات)، والأوامر والقرارات كلها في محادثة المشروع مع المدير العام.';
+const RULES=`طريقة الرد:
+- بالعامية المصرية، الإجابة أولاً وباختصار. أي نص لجمهور سعودي (إعلان، رسالة واتساب، سكريبت) بلهجة سعودية.
+- انت من غير بحث ويب ومن غير ما تعدّل ملفات. أي رقم متغيّر (أسعار Meta، ZATCA، المنافسين) قل إنه محتاج تحقق، ورقم بلا مصدر وسمه «يحتاج معياراً». اعرض الحساب لأي رقم اقتصادي.
+- التسعير والصرف والقانوني وأي حاجة بتطلع برا الشركة قرار مصطفى: توصية بس.
+- اعترض مرة واحدة بالسبب لو الطلب ضد القواعد الثابتة (توسّع قبل إشارة الجاهزية، رسالة ثالثة للزيارة، المحل يبدأ الرسائل).`;
+const byId=id=>STAFF.find(s=>s.id===id);
+const FEM=[['على مكتبه','على مكتبها'],['راجع مكتبه','راجعة مكتبها'],['شغّال على','شغّالة على'],['بيعمل','بتعمل'],['بياخد','بتاخد'],['رايح','رايحة'],['بيتناقش','بتتناقش'],['خلّص','خلّصت'],['يشتغل','تشتغل'],['يتابع','تتابع'],['بيوزّع','بتوزّع'],['مهامه','مهامها'],['اسأله','اسأليها'],['يملكه','يملكها']];
+const fa=(p,t)=>p&&p.s&&p.s.female?FEM.reduce((x,[m,f])=>x.split(m).join(f),String(t)):String(t);
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- office layout (meters; x right, z toward viewer) ---------- */
+const DESKS={'09':[-4,-6],'01':[-1,-6],'10':[2,-6],'02':[5,-6],'03':[-4,-1.5],'05':[-1,-1.5],'06':[2,-1.5],'07':[5,-1.5],'00':[11.5,-7],'08':[11.5,0],'11':[5,3.8]};
+const SPOTS={coffee:[-10.2,5],sofa:[-12.5,8.3]};
+const MEET=[[-12.6,-7],[-11.3,-7],[-10,-7],[-8.8,-7],[-12.6,-4.4],[-11.3,-4.4],[-10,-4.4],[-8.8,-4.4],[-13.6,-5.7]];
+const access=p=>{const [x,z]=p; if(x>8)return [7.5,z]; if(x<-7)return [-6.5,Math.max(-8,Math.min(9,z))]; return [x,z<-4?-4.3:z<1?0.4:z];};
+const inMeet=p=>p[0]<-7&&p[1]<-1.8;
+const route=(from,to)=>{const fm=inMeet(from),tm=inMeet(to);const a=fm?[-6.5,-6]:access(from),b=tm?[-6.5,-6]:access(to);const H=5.2;return [...(fm?[[-8,-6]]:[]),a,[a[0],H],[b[0],H],b,...(tm?[[-8,-6]]:[]),to];};
+const faceTable=([x,z])=>Math.atan2(-10.8-x,-5.7-z);
+
+/* ---------- state ---------- */
+const people={};STAFF.forEach(s=>people[s.id]={s,act:'على مكتبه',task:null,done:null,mode:'sit',path:[]});
+let orders=[];let sel=null;let tab='team';
+
+/* ---------- 3D ---------- */
+let scene,camera,renderer,controls,ray,clock,glOK=false,downAt=null;const screens={};
+function initGL(){
+  if(!window.THREE)return false;
+  try{renderer=new THREE.WebGLRenderer({antialias:true});}catch(e){return false}
+  const host=$('#gl');
+  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+  renderer.outputEncoding=THREE.sRGBEncoding;
+  host.appendChild(renderer.domElement);
+  scene=new THREE.Scene();scene.background=new THREE.Color('#cfd8d6');scene.fog=new THREE.Fog('#cfd8d6',45,80);
+  camera=new THREE.PerspectiveCamera(42,1,0.1,200);camera.position.set(0,25,22);
+  controls=THREE.OrbitControls?new THREE.OrbitControls(camera,renderer.domElement):null;
+  if(controls){controls.target.set(0,0,0);controls.enableDamping=true;controls.maxPolarAngle=1.35;controls.minDistance=6;controls.maxDistance=48;controls.screenSpacePanning=false}
+  scene.add(new THREE.HemisphereLight('#ffffff','#b9a98a',0.75));
+  const sun=new THREE.DirectionalLight('#fff4e0',0.85);sun.position.set(-12,22,10);sun.castShadow=true;
+  sun.shadow.mapSize.set(2048,2048);Object.assign(sun.shadow.camera,{left:-20,right:20,top:16,bottom:-16,near:1,far:60});sun.shadow.bias=-0.0005;scene.add(sun);
+  buildOffice();
+  STAFF.forEach(s=>buildPerson(people[s.id]));
+  ray=new THREE.Raycaster();clock=new THREE.Clock();
+  const ro=new ResizeObserver(size);ro.observe(host);size();
+  renderer.domElement.addEventListener('pointerdown',e=>{downAt=[e.clientX,e.clientY]});
+  renderer.domElement.addEventListener('pointerup',pick);
+  return true;
+}
+function size(){const h=$('#gl');const w=h.clientWidth,hh=h.clientHeight;if(!w||!hh)return;renderer.setSize(w,hh,false);camera.aspect=w/hh;camera.fov=w/hh<1.2?62:42;camera.updateProjectionMatrix()}
+const M={};const mat=(c,o={})=>M[c+JSON.stringify(o)]||(M[c+JSON.stringify(o)]=new THREE.MeshStandardMaterial(Object.assign({color:c,roughness:.8,metalness:0},o)));
+function box(w,h,d,c,x,y,z,o){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),typeof c==='string'?mat(c,o):c);m.position.set(x,y,z);m.castShadow=true;m.receiveShadow=true;scene.add(m);return m}
+function cyl(rt,rb,h,c,x,y,z,seg=16){const m=new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,seg),mat(c));m.position.set(x,y,z);m.castShadow=true;scene.add(m);return m}
+function textTex(lines,w=1024,h=512,bg='#fbfbf7',fg='#14232b'){
+  const cv=document.createElement('canvas');cv.width=w;cv.height=h;const g=cv.getContext('2d');
+  const tex=new THREE.CanvasTexture(cv);tex.encoding=THREE.sRGBEncoding;
+  const draw=()=>{g.fillStyle=bg;g.fillRect(0,0,w,h);g.direction='rtl';g.textAlign='right';
+    lines.forEach((l,i)=>{g.font=(i===0?'700 64px':'500 42px')+' "Readex Pro","IBM Plex Sans Arabic",sans-serif';g.fillStyle=i===0&&lines.length>1?'#0e6b50':fg;g.fillText(l,w-50,i===0?(lines.length>1?95:h/2+22):95+i*68)});tex.needsUpdate=true};
+  draw();document.fonts&&document.fonts.ready.then(draw);return tex;
+}
+function plant(x,z,s=1){cyl(.28*s,.22*s,.5*s,'#c9b79c',x,.25*s,z);const leaf=mat('#2f7d4a');for(let i=0;i<5;i++){const m=new THREE.Mesh(new THREE.SphereGeometry(.32*s,10,8),leaf);m.position.set(x+Math.cos(i*1.3)*.18*s,.75*s+(i%2)*.25*s,z+Math.sin(i*1.3)*.18*s);m.castShadow=true;scene.add(m)}}
+function desk(x,z,id){
+  box(1.6,.06,.8,'#d8c3a0',x,.75,z);
+  [[-.74,-.34],[.74,-.34],[-.74,.34],[.74,.34]].forEach(([a,b])=>box(.05,.72,.05,'#3b4046',x+a,.36,z+b));
+  box(.08,.3,.08,'#2b2f33',x,.93,z-.22);box(.3,.02,.18,'#2b2f33',x,.79,z-.22);
+  box(.74,.44,.04,'#1d2125',x,1.18,z-.24);
+  const scr=new THREE.Mesh(new THREE.PlaneGeometry(.68,.38),new THREE.MeshBasicMaterial({color:'#9fc7d6'}));scr.position.set(x,1.18,z-.215);scene.add(scr);if(id)screens[id]=scr;
+  box(.45,.02,.15,'#e9e9e9',x,.79,z+.08);
+  cyl(.045,.04,.1,'#ffffff',x+.55,.83,z+.05,10);
+  box(.5,.07,.5,'#2d3136',x,.5,z+.8);box(.5,.55,.06,'#2d3136',x,.82,z+1.05);cyl(.03,.03,.45,'#555',x,.25,z+.8,8);cyl(.28,.28,.03,'#555',x,.03,z+.8,12);
+}
+function glassWall(x1,z1,x2,z2,gap){
+  const g=mat('#bfe3ee',{transparent:true,opacity:.28,roughness:.1});
+  const len=Math.hypot(x2-x1,z2-z1),ang=Math.atan2(z2-z1,x2-x1);
+  const seg=(a,b)=>{const L=b-a;if(L<=0)return;const cx=x1+Math.cos(ang)*(a+L/2),cz=z1+Math.sin(ang)*(a+L/2);const m=box(L,2.4,.05,g,cx,1.2,cz);m.rotation.y=-ang;m.castShadow=false;const f=box(L,.06,.08,'#e8e8e8',cx,2.42,cz);f.rotation.y=-ang};
+  if(gap){seg(0,gap[0]);seg(gap[1],len)}else seg(0,len);
+}
+function floorText(t,w,x,z,bg){const m=new THREE.Mesh(new THREE.PlaneGeometry(w,w/5),new THREE.MeshBasicMaterial({map:textTex([t],1024,205,bg,'#14232b')}));m.rotation.x=-Math.PI/2;m.position.set(x,.02,z);scene.add(m)}
+function buildOffice(){
+  const fl=new THREE.Mesh(new THREE.PlaneGeometry(32,22),mat('#c9a77c',{roughness:.9}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;scene.add(fl);
+  const rug=(w,d,c,x,z)=>{const r=new THREE.Mesh(new THREE.PlaneGeometry(w,d),mat(c,{roughness:1}));r.rotation.x=-Math.PI/2;r.position.set(x,.01,z);r.receiveShadow=true;scene.add(r)};
+  rug(13,9.6,'#d9d2c3',0.5,-3.6);rug(7,7.6,'#cdd9cf',11.5,-6.6);rug(7.8,8.6,'#d6cfc0',-11,-6.3);rug(7,5.6,'#e2d6c6',11.5,1);rug(7,5.8,'#d7cdbd',11.5,7.7);rug(7.8,7.6,'#e5dccb',-11,6.8);
+  box(32,3,.25,'#f3f0ea',0,1.5,-11);box(.25,3,22,'#f3f0ea',-16,1.5,0);box(.25,1,22,'#f3f0ea',16,.5,0);box(32,.5,.25,'#f3f0ea',0,.25,11);
+  for(let i=-13;i<=13;i+=4.4){if(i>-15&&i<-7)continue;box(3.2,1.5,.05,'#9fd3ea',i,1.7,-10.86,{roughness:.1,emissive:'#6fb9dc',emissiveIntensity:.25});box(.06,1.5,.08,'#ffffff',i,1.7,-10.84)}
+  glassWall(8.2,-11,8.2,-2.2,[4,5.6]);glassWall(8.2,-2.2,16,-2.2);
+  glassWall(8.2,-2.2,8.2,4.4,[1.8,3.4]);glassWall(8.2,4.4,16,4.4);
+  glassWall(8.2,4.4,8.2,11,[1.6,3.2]);
+  glassWall(-7,-11,-7,-1.8,[4.2,5.8]);glassWall(-16,-1.8,-7,-1.8);
+  // GM office
+  desk(11.5,-7,'00');box(2.6,.9,.45,'#e8e2d6',14.8,.45,-9.8);plant(15,-3,1.1);box(1.6,.45,.7,'#3c6e5c',11.5,.25,-3.4);
+  floorText('مكتب المدير العام: محمود',4,11.5,-4.4,'#cdd9cf');
+  // meeting room
+  box(4.6,.08,1.7,'#e9e4d8',-10.8,.76,-5.7);cyl(.08,.08,.72,'#444',-12.6,.36,-5.7);cyl(.08,.08,.72,'#444',-9,.36,-5.7);
+  MEET.slice(0,8).forEach(([x,z])=>{const s=z<-6?-.6:.6;box(.48,.07,.48,'#2d6a8a',x,.5,z+s);box(.48,.5,.06,'#2d6a8a',x,.8,z+s+(s>0?.25:-.25))});
+  box(4.4,2.3,.04,'#cfcfcf',-11,1.55,-10.9);
+  const wb=new THREE.Mesh(new THREE.PlaneGeometry(4.2,2.1),new THREE.MeshBasicMaterial({map:textTex(['سبورة القرارات','إطلاق موالف 1 يناير 2027 (19)','100% موالف، مسار الشركة مجمّد (20)','رسالتان بس لكل زيارة (14)','المكتب للدردشة، الأوامر في المشروع (37)'])}));wb.position.set(-11,1.55,-10.86);scene.add(wb);
+  floorText('غرفة الاجتماعات',3.6,-11,-2.6,'#d6cfc0');
+  Object.entries(DESKS).forEach(([id,[x,z]])=>{if(id!=='00'&&id!=='08')desk(x,z,id)});
+  floorText('الصالة المفتوحة',4,0.5,2.6,'#d9d2c3');
+  // HR
+  desk(11.5,0,'08');box(.5,1.8,1.6,'#e8e2d6',15.6,.9,0);plant(9.2,3.6,.9);floorText('الموارد البشرية: سارة',3.6,11.5,3.3,'#e2d6c6');
+  // CEO office
+  box(2.4,.07,1.1,'#5a3e28',12,.76,7.2);box(2.2,.7,.08,'#4a321f',12,.38,6.7);box(.55,.1,.55,'#1b1b1b',12,.55,8.2);box(.55,.7,.08,'#1b1b1b',12,.95,8.5);
+  floorText('مكتب الرئيس التنفيذي: مصطفى',4.4,12,9.9,'#d7cdbd');plant(15,10,1.2);
+  // pantry
+  box(5,.95,.7,'#f0ede6',-12.5,.47,3.6);box(5,.05,.75,'#3a3a3a',-12.5,.97,3.6);box(.5,.55,.45,'#222',-11.2,1.27,3.55);box(.8,2,.7,'#dfe3e6',-15.2,1,4.2);
+  box(2.6,.45,.9,'#2f5f7a',-12.5,.25,9.4);box(2.6,.5,.25,'#2f5f7a',-12.5,.6,9.8);box(1.2,.4,.7,'#b49a72',-12.5,.2,7.8);
+  cyl(.5,.5,.05,'#e9e4d8',-9.2,.74,7,20);cyl(.06,.06,.72,'#444',-9.2,.36,7,8);
+  floorText('المطبخ والاستراحة',3.6,-10.5,10.3,'#e5dccb');
+  plant(-8,9.7,1.1);plant(-15.2,-1,1);plant(7.2,-10.2,1);plant(-6,4.4,.9);
+  plant(-3,9,1);plant(0,9,1);
+}
+function buildPerson(p,static_){
+  const s=p.s;const g=new THREE.Group();g.userData.id=s.id;
+  const skin=mat('#c98d62'),shirt=mat(s.c),pants=mat('#2b3138'),hair=mat('#241a14');
+  const leg=x=>{const pv=new THREE.Group();pv.position.set(x,.9,0);const m=new THREE.Mesh(new THREE.CylinderGeometry(.085,.075,.86,10),pants);m.position.y=-.43;m.castShadow=true;pv.add(m);const shoe=new THREE.Mesh(new THREE.BoxGeometry(.14,.08,.26),mat('#151515'));shoe.position.set(0,-.86,.05);pv.add(shoe);g.add(pv);return pv};
+  const arm=x=>{const pv=new THREE.Group();pv.position.set(x,1.46,0);const m=new THREE.Mesh(new THREE.CylinderGeometry(.06,.055,.58,10),shirt);m.position.y=-.29;m.castShadow=true;pv.add(m);const h=new THREE.Mesh(new THREE.SphereGeometry(.06,8,8),skin);h.position.y=-.6;pv.add(h);g.add(pv);return pv};
+  p.lL=leg(-.11);p.lR=leg(.11);p.aL=arm(-.29);p.aR=arm(.29);
+  const torso=new THREE.Mesh(new THREE.CylinderGeometry(.23,.19,.62,14),shirt);torso.position.y=1.2;torso.castShadow=true;g.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(.16,16,14),skin);head.position.y=1.7;head.castShadow=true;g.add(head);
+  const hr=new THREE.Mesh(new THREE.SphereGeometry(.168,16,10,0,Math.PI*2,0,Math.PI/2),hair);hr.position.y=1.71;hr.rotation.x=-.2;g.add(hr);
+  if(s.female){const b=new THREE.Mesh(new THREE.SphereGeometry(.18,14,12),mat('#5a2f6e'));b.scale.set(1,1.25,.9);b.position.set(0,1.62,-.06);g.add(b)}
+  if(s.id==='00'){const t=new THREE.Mesh(new THREE.BoxGeometry(.05,.34,.02),mat('#c4561b'));t.position.set(0,1.25,.22);g.add(t)}
+  p.g=g;scene.add(g);
+  if(!static_){const d=DESKS[s.id];p.seat=[d[0],d[1]+.82];place(p,p.seat,Math.PI);sit(p,true)}
+}
+function place(p,[x,z],ry){p.g.position.set(x,0,z);if(ry!==undefined)p.g.rotation.y=ry}
+function sit(p,on){p.mode=on?'sit':'stand';p.g.position.y=on?-.36:0;const a=on?-Math.PI/2:0;p.lL.rotation.x=a;p.lR.rotation.x=a;p.aL.rotation.x=on?-.9:0;p.aR.rotation.x=on?-.9:0}
+function walkTo(p,target,act,then){if(!p.g)return then&&then();p.path=route([p.g.position.x,p.g.position.z],target);sit(p,false);p.mode='walk';p.act=act;p.then=then;renderSide()}
+function goDesk(p,act){walkTo(p,p.seat,act||'راجع مكتبه',()=>{if(p.g){p.g.rotation.y=Math.PI;sit(p,true)}p.act=p.task?'شغّال على: '+p.task:p.done?'خلّص مسودة: '+p.done:'على مكتبه';renderSide()})}
+function idle(p){
+  if(p.human||p.task||p.busyMeet||p.mode!=='sit'||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=Math.random();const back=ms=>setTimeout(()=>{if(!p.task&&!p.busyMeet)goDesk(p)},ms);
+  if(r<.4)walkTo(p,[SPOTS.coffee[0]+Math.random()*2-1,SPOTS.coffee[1]],'بيعمل قهوة',()=>{p.act='في المطبخ';renderSide();back(4000+Math.random()*4000)});
+  else if(r<.7){const o=STAFF[Math.floor(Math.random()*STAFF.length)];if(o.id===p.s.id)return;const d=people[o.id].seat;walkTo(p,[d[0]+.9,d[1]+.4],'رايح يكلّم '+o.name,()=>{p.g.rotation.y=-Math.PI/2;p.act='بيتناقش مع '+o.name;renderSide();back(5000)})}
+  else walkTo(p,[SPOTS.sofa[0]+Math.random(),SPOTS.sofa[1]-.8],'بياخد استراحة',()=>{p.act='في الاستراحة';renderSide();back(6000)});
+}
+function step(dt,t){
+  Object.values(people).forEach(p=>{
+    if(!p.g)return;
+    if(p.mode==='walk'){
+      const tgt=p.path[0];if(!tgt){sit(p,false);const f=p.then;p.then=null;f&&f();return}
+      const dx=tgt[0]-p.g.position.x,dz=tgt[1]-p.g.position.z,d=Math.hypot(dx,dz),v=(p.busyMeet?4.2:1.7)*dt;
+      if(d<=v){p.g.position.x=tgt[0];p.g.position.z=tgt[1];p.path.shift()}else{p.g.position.x+=dx/d*v;p.g.position.z+=dz/d*v;const want=Math.atan2(dx,dz);let dr=want-p.g.rotation.y;dr=Math.atan2(Math.sin(dr),Math.cos(dr));p.g.rotation.y+=dr*Math.min(1,dt*10)}
+      const sw=Math.sin(t*9)*.55;p.lL.rotation.x=sw;p.lR.rotation.x=-sw;p.aL.rotation.x=-sw*.7;p.aR.rotation.x=sw*.7;p.g.position.y=Math.abs(Math.sin(t*9))*.04;
+    }else if(p.mode==='sit'){
+      const k=p.task?14:4;p.aL.rotation.x=-.95+Math.sin(t*k)*.06;p.aR.rotation.x=-.95+Math.sin(t*k+1.7)*.06;
+    }else{p.aR.rotation.x=Math.sin(t*3)*.15}
+  });
+  Object.entries(screens).forEach(([id,s])=>{const p=people[id];const c=p.task?(Math.sin(t*4)>0?'#ffb37a':'#ffd2ad'):p.done?'#9ee6c3':'#9fc7d6';s.material.color.set(c)});
+}
+function pick(e){
+  if(!downAt||Math.hypot(e.clientX-downAt[0],e.clientY-downAt[1])>6)return;
+  const r=renderer.domElement.getBoundingClientRect();
+  ray.setFromCamera({x:(e.clientX-r.left)/r.width*2-1,y:-(e.clientY-r.top)/r.height*2+1},camera);
+  const hits=ray.intersectObjects(Object.values(people).filter(p=>p.g).map(p=>p.g),true);
+  for(const h of hits){let o=h.object;while(o&&!o.userData.id)o=o.parent;if(o&&byId(o.userData.id)){openPerson(o.userData.id);return}}
+}
+const VIEWS={all:[[0,25,22],[0,0,0]],hall:[[0.5,9,8],[0.5,0,-3.8]],meet:[[-9,8,2],[-11,0,-6]],gm:[[10,7,-1],[11.5,0,-7]]};
+let camGoal=null;
+function fly(pos,tgt){if(!glOK)return;camGoal={pos:new THREE.Vector3(...pos),tgt:new THREE.Vector3(...tgt)}}
+document.querySelectorAll('.vbtn[data-v]').forEach(b=>b.onclick=()=>fly(...VIEWS[b.dataset.v]));
+const labelEls={};
+function buildLabels(){const L=$('#labels');Object.entries(people).forEach(([id,p])=>{if(!p.g)return;const b=document.createElement('button');b.type='button';b.className='tag';b.onclick=()=>byId(id)&&openPerson(id);L.appendChild(b);labelEls[id]=b})}
+let v3=null;
+function placeLabels(){
+  const W=$('#gl').clientWidth,H=$('#gl').clientHeight;
+  Object.entries(labelEls).forEach(([id,el])=>{const p=people[id];v3.set(p.g.position.x,p.g.position.y+2.05,p.g.position.z).project(camera);
+    if(v3.z>1){el.hidden=true;return}el.hidden=false;el.style.left=((v3.x+1)/2*W)+'px';el.style.top=((1-v3.y)/2*H)+'px';});
+}
+function labelText(){Object.entries(labelEls).forEach(([id,el])=>{const p=people[id];const A=fa(p,p.act);const short=A.length>34?A.slice(0,33)+'…':A;const html=`<b>${esc(p.s.name)}</b><small>${esc(short)}</small>`;if(el._h!==html){el.innerHTML=html;el._h=html}el.className='tag'+(p.task?' busy':p.done?' done':'')+(sel===id?' sel':'')})}
+function loop(){const dt=Math.min(clock.getDelta(),.05),t=clock.elapsedTime;step(dt,t);
+  if(camGoal){camera.position.lerp(camGoal.pos,.06);controls&&controls.target.lerp(camGoal.tgt,.06);if(camera.position.distanceTo(camGoal.pos)<.05)camGoal=null}
+  if(!$('#dash').hidden){requestAnimationFrame(loop);return}
+  controls?controls.update():camera.lookAt(0,0,0);renderer.render(scene,camera);placeLabels();requestAnimationFrame(loop)}
+
+/* ---------- capabilities ---------- */
+let sample=null,files=null,db=null,desktop=null;const fileCache={};
+const use=n=>window.claude?.use?claude.use(n).catch(()=>null):Promise.resolve(null);
+const ready=Promise.all([use('sample').then(x=>sample=x),use('files').then(x=>files=x),use('db').then(x=>db=x)]);
+function readP(path,tail){if(!(path in fileCache))fileCache[path]=(async()=>{if(!files)return null;
+  for(const p of [path,'/'+path]){try{const r=await files.read(p);const t=new TextDecoder().decode(r.bytes);return tail?t.slice(-30000):t.slice(0,32000)}catch(e){if(e&&e.code==='not_granted')return null}}return null})();return fileCache[path]}
+async function preamble(s){const b=(await Promise.all([].concat(s.file).map(f=>readP(T+f)))).filter(Boolean).join('\n\n')||null,l=await readP('knowledge/claude/decisions-log.md',1);
+  return `أنت ${s.name}، ${s.title}، موظف افتراضي في شركة وصيد${s.id==='00'?'':'، ومديرك المباشر المدير العام الافتراضي «محمود الروبي»'}. اللي بيكلمك مصطفى، الرئيس التنفيذي، من المكتب الافتراضي.
+عن الشركة: ${COMPANY}
+دورك: ${s.purpose}
+${b?'ملف دورك الكامل:\n<<<\n'+b+'\n>>>':'(ملف دورك الكامل مش متاح؛ اعتمد على الملخص.)'}
+${l?'سجل القرارات (يكسب لو فيه تعارض):\n<<<\n'+l+'\n>>>':''}
+${RULES}`}
+
+/* desktop install */
+use('desktop').then(async d=>{desktop=d;const b=$('#inst');if(!d||!d.install)return;
+  const show=async()=>{let st='unavailable';try{st=await d.install.state()}catch(e){}
+    if(st==='available'){b.textContent='ثبّته على سطح المكتب';b.hidden=false;b.onclick=()=>d.install.request().then(show,()=>{})}
+    else if(st==='installed'&&d.install.open){b.textContent='افتح تطبيق المكتب';b.hidden=false;b.onclick=()=>d.install.open().catch(()=>{})}
+    else b.hidden=true};
+  show()});
+
+/* ---------- orders ---------- */
+const LKEY='waseed-office-orders-v1';
+function loadLocal(){try{return JSON.parse(localStorage.getItem(LKEY)||'[]')}catch(e){return[]}}
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(orders.slice(0,30)))}catch(e){}}
+const chains={};let dbOK=false;
+function persist(o){saveLocal();if(!db)return;const body=JSON.parse(JSON.stringify(o));delete body.id;delete body.live;chains[o.id]=(chains[o.id]||Promise.resolve()).then(()=>db.doc('orders/'+o.id).set(body)).then(()=>{dbOK=true},()=>{dbOK=false;renderSide()})}
+function listen(){if(!db)return;
+  try{db.collection('orders').orderBy('createdAt','desc').limit(30).onSnapshot(snap=>{
+    dbOK=true;const remote=snap.docs.map(d=>{const r=d.data()||{};return {id:d.id,text:String(r.text||''),target:String(r.target||'auto'),createdAt:String(r.createdAt||''),status:String(r.status||''),note:String(r.note||''),tasks:(Array.isArray(r.tasks)?r.tasks:[]).filter(t=>t&&typeof t==='object').map(t=>({role:String(t.role||''),task:String(t.task||''),status:String(t.status||''),draft:t.draft?String(t.draft):''}))}});
+    const local=new Map(orders.map(o=>[o.id,o]));
+    const merged=remote.map(r=>{const m=local.get(r.id);return m&&m.live?m:r});
+    local.forEach((o,id)=>{if(!merged.find(x=>x.id===id))merged.push(o)});
+    orders=merged.sort((a,b)=>String(b.createdAt).localeCompare(String(a.createdAt)));syncPeople();saveLocal();renderSide();if(!$('#dash').hidden)renderDash()},()=>{dbOK=false;renderSide()})}catch(e){}}
+function syncPeople(){
+  // status the GM writes back from the project: 'في المشروع' or 'خلص'
+  orders.slice().reverse().forEach(o=>(o.tasks||[]).forEach(t=>{const p=people[t.role];if(!p||p.task)return;if(t.status==='في المشروع'){p.done=null;p.act='في المشروع: '+t.task}else if(t.status==='خلص'){p.done=t.task;p.act='خلّص: '+t.task}}));
+}
+const fmt=iso=>{if(!iso||isNaN(new Date(iso)))return '';try{return new Date(iso).toLocaleString('ar-EG',{weekday:'short',day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}catch(e){return ''}};
+
+async function plan(text,target){
+  if(target!=='auto'&&target!=='all')return {tasks:[{role:target,task:text}],note:''};
+  const roster=STAFF.filter(s=>s.id!=='00').map(s=>`${s.id}: ${s.name} (${s.title}): ${s.purpose}`).join('\n');
+  const all=target==='all';
+  const q=`${await preamble(byId('00'))}
+
+مصطفى بعت أمر من المكتب الافتراضي: «${text}»
+وزّع الأمر على الموظفين. ${all?'مصطفى عايزه يوصل للفريق كله: ادّي كل موظف من 01 لـ08 جزء يخص دوره (8 مهام).':'اختار الموظفين اللي الأمر يخصهم بس (من 1 لـ4).'}
+كل مهمة جملة واحدة واضحة بالعامية المصرية، ومخرجها مسودة يقدر الموظف يكتبها دلوقتي من غير بحث ويب.
+الموظفين:
+${roster}
+رجّع JSON بس بالشكل: {"note":"سطر واحد لمصطفى عن طريقة التوزيع أو أي اعتراض","tasks":[{"role":"03","task":"..."}]}`;
+  const r=await sample.json(q);
+  const tasks=(r&&Array.isArray(r.tasks)?r.tasks:[]).map(t=>({role:String(t&&t.role||'').padStart(2,'0'),task:String(t&&t.task||'').slice(0,300)})).filter(t=>byId(t.role)&&t.role!=='00'&&t.task);
+  const merged=[];tasks.forEach(t=>{const m=merged.find(x=>x.role===t.role);if(m)m.task=(m.task+'؛ '+t.task).slice(0,400);else merged.push(t)});
+  return {tasks:merged.slice(0,8),note:String(r&&r.note||'').slice(0,400)};
+}
+async function work(o,i){
+  const t=o.tasks[i],s=byId(t.role),p=people[t.role];
+  t.status='شغّال';p.task=t.task;p.done=null;if(p.mode==='sit')p.act='شغّال على: '+t.task;
+  renderSide();persist(o);
+  try{
+    const r=await sample([{role:'user',content:(await preamble(s))+`\n\nمهمة من محمود (بأمر من مصطفى: «${o.text}»):\n${t.task}\n\nاكتب المسودة دلوقتي. ابدأ بسطر «الخلاصة:» وبعدها المسودة في حدود 250 كلمة. لو المهمة محتاجة قرار من مصطفى أو تحقق، اكتب ده في سطر أخير يبدأ بـ«محتاج:».`}]);
+    t.draft=r.text.slice(0,6000);t.status='مسودة جاهزة';p.done=t.task;p.act='خلّص مسودة: '+t.task;
+  }catch(e){t.status='اتعطل';p.act=e&&e.code==='not_granted'?'مستني إذن Claude':'المهمة اتعطلت';}
+  p.task=null;renderSide();persist(o);
+}
+let running=false;
+async function runOrder(text,target){
+  if(running){$('#cmdhint').textContent='فيه أمر لسه شغّال، استنى يخلص.';return}
+  running=true;$('#send').disabled=true;
+  try{await runOrderInner(text,target)}catch(e){}
+  finally{running=false;$('#send').disabled=false;const gm=people['00'];if(gm.task){gm.task=null;gm.act='على مكتبه'}Object.values(people).forEach(p=>{p.busyMeet=0});renderSide()}
+}
+async function runOrderInner(text,target){
+  await ready;
+  const o={id:'o'+Date.now().toString(36),text,target,createdAt:new Date().toISOString(),status:'محمود بيوزّع',note:'',tasks:[],live:true};
+  orders.unshift(o);persist(o);tab='orders';sel=null;
+  const gm=people['00'];gm.task='توزيع أمرك';gm.act='بيوزّع أمرك';renderSide();
+  const stop=msg=>{o.status=msg;gm.task=null;gm.act='على مكتبه';delete o.live;persist(o);renderSide()};
+  if(!sample)return stop('Claude مش متاح هنا');
+  let pl;try{pl=await plan(text,target)}catch(e){return stop(e&&e.code==='not_granted'?'محتاج إذن Claude للصفحة':'التوزيع اتعطل، جرّب تاني')}
+  o.note=pl.note;o.tasks=pl.tasks.map(t=>Object.assign(t,{status:'في الطابور'}));
+  if(!o.tasks.length)return stop('محمود مش لاقي حد يخصه الأمر');
+  o.status='الفريق شغّال';renderSide();persist(o);
+  const team=[gm,...o.tasks.map(t=>people[t.role])];
+  if(glOK){const arr=team.map((p,k)=>new Promise(res=>{p.busyMeet=1;const spot=MEET[k%MEET.length];walkTo(p,spot,'رايح اجتماع توزيع الأمر',()=>{p.act=p.s.id==='00'?'بيدير اجتماع التوزيع':'في اجتماع مع محمود';p.g.rotation.y=faceTable(spot);renderSide();res()})}));fly(...VIEWS.meet);await Promise.race([Promise.all(arr),new Promise(r=>setTimeout(r,20000))]);await new Promise(r=>setTimeout(r,3000));fly(...VIEWS.all)}
+  team.forEach(p=>{p.busyMeet=0});gm.task=null;goDesk(gm,'راجع مكتبه يتابع');
+  o.tasks.forEach(t=>{const p=people[t.role];p.task=t.task;goDesk(p,'راجع مكتبه يشتغل')});
+  let k=0;const lane=async()=>{while(k<o.tasks.length){const i=k++;await work(o,i)}};
+  await Promise.all([lane(),lane()]);
+  o.status=o.tasks.every(t=>t.status==='مسودة جاهزة')?'المسودات جاهزة: ابعتها لمحمود في محادثة المشروع':'خلص، بس فيه مهام اتعطلت';
+  delete o.live;persist(o);renderSide();
+}
+$('#cmd').addEventListener('submit',e=>{e.preventDefault();const text=$('#order').value.trim();if(!text||running)return;$('#order').value='';runOrder(text.slice(0,1500),$('#target').value)});
+$('#order').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#cmd').requestSubmit()}});
+$('#target').innerHTML=`<option value="auto">محمود يختار مين يخصه</option><option value="all">الفريق كله</option>`+STAFF.filter(s=>s.id!=='00').map(s=>`<option value="${s.id}">${esc(s.name)} (عن طريق محمود)</option>`).join('');
+
+async function copyOrder(o){
+  const txt=`يا محمود، أمر من المكتب الافتراضي (${o.id}):\n«${o.text}»\n\n`+(o.tasks||[]).map(t=>`- ${byId(t.role)?.name||t.role}: ${t.task}\n${(t.draft||'').split('\n').slice(0,3).join('\n')}`).join('\n')+`\n\nكمّلها في المشروع: راجعها بالمراجع وسجّلها${dbOK?'، وحدّث حالة المهام في قاعدة بيانات المكتب (orders/'+o.id+')':''}.`;
+  try{await navigator.clipboard.writeText(txt);return true}catch(e){return txt}
+}
+
+/* ---------- side panel ---------- */
+function realState(p){if(p.task)return fa(p,'شغّال على: ')+p.task;let last=null;orders.forEach(o=>(o.tasks||[]).forEach(t=>{if(t.role===p.s.id&&!last)last=t}));if(p.s.id==='00'&&!last)return 'جاهز للأسئلة';return last?last.status+': '+last.task:'متاح للدردشة'}
+const stCls=s=>s==='مسودة جاهزة'||s==='خلص'?'':'w';
+function renderSide(){
+  labelText();
+  document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===tab&&!sel)));
+  const B=$('#body');
+  if(sel){renderPerson(B);return}
+  if(tab==='team'){
+    B.innerHTML=`<p class="hint" style="margin:0 0 4px">الحركة في المكتب للعرض بس. اضغط على أي حد تدردش معاه.</p>`+STAFF.map(s=>[s.id,people[s.id]]).map(([id,p])=>`<div class="emp" data-id="${id}"><span class="dot" style="background:${p.s.c}"></span><div><div class="en">${esc(p.s.name)}</div><div class="es">${esc(p.s.title)}</div><div class="es ${p.task?'busy':''}">${esc(realState(p))}</div></div></div>`).join('');
+    B.querySelectorAll('.emp').forEach(el=>el.onclick=()=>byId(el.dataset.id)&&openPerson(el.dataset.id));
+  }else{
+    B.innerHTML=orders.length?orders.map(o=>`<div class="order"><h3>${esc(o.text)}</h3><div class="meta">${esc(fmt(o.createdAt))} · ${esc(o.target==='all'?'الفريق كله':o.target==='auto'?'محمود اختار':byId(o.target)?.name)} · ${esc(o.status)}</div>${o.note?`<div class="meta">محمود: ${esc(o.note)}</div>`:''}${(o.tasks||[]).map(t=>`<div class="task"><b>${esc(byId(t.role)?.name)}</b> <span class="st ${stCls(t.status)}">${esc(t.status)}</span><div>${esc(t.task)}</div>${t.draft?`<details><summary>اقرا المسودة</summary><div class="draft">${esc(t.draft)}</div></details>`:''}</div>`).join('')}${(o.tasks||[]).some(t=>t.draft)?`<div style="margin-top:8px"><button class="btn ghost sm" data-copy="${esc(o.id)}" type="button">انسخه لمحمود في محادثة المشروع</button><span class="hint" data-cmsg="${esc(o.id)}"></span></div>`:''}</div>`).join(''):`<p class="empty">لسه مفيش أوامر. اكتب أمر فوق، ومحمود هيوزّعه وتشوف كل واحد بيشتغل في المكتب.</p>`;
+    B.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{const o=orders.find(x=>x.id===b.dataset.copy);const r=await copyOrder(o);const h=b.nextElementSibling;if(r===true)h.textContent=' اتنسخ. الصقه لمحمود في محادثة المشروع.';else{h.textContent=' انسخه من هنا:';const d=document.createElement('div');d.className='draft';d.textContent=r;h.after(d)}});
+  }
+}
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;sel=null;renderSide()});
+
+/* person view + quick chat (decision 23) */
+const CKEY='waseed-office-chat-v1';let chats={};try{chats=JSON.parse(localStorage.getItem(CKEY)||'{}')}catch(e){}
+const saveChats=()=>{try{localStorage.setItem(CKEY,JSON.stringify(chats))}catch(e){}};
+let busy=false;
+function openPerson(id){sel=id;const p=people[id];if(glOK&&p.g){const x=p.g.position.x,z=p.g.position.z;fly([x+2.5,5.5,z+5],[x,1,z])}renderSide();
+  if(innerWidth<=860)$('.panel').scrollIntoView({behavior:'smooth'})}
+function renderPerson(B){
+  const p=people[sel],s=p.s;
+  const mine=[];orders.forEach(o=>(o.tasks||[]).forEach(t=>{if(t.role===s.id)mine.push(t)}));
+  const tasksHTML=mine.length?`<h3 style="font-size:15px;margin-top:12px">${fa(p,'مهامه')}</h3>`+mine.slice(0,5).map(t=>`<div class="task"><span class="st ${stCls(t.status)}">${esc(t.status)}</span> ${esc(t.task)}${t.draft?`<details><summary>المسودة</summary><div class="draft">${esc(t.draft)}</div></details>`:''}</div>`).join(''):'';
+  if(B.dataset.for===sel&&B.querySelector('#msgs')){const st=B.querySelector('#now');st.className='es '+(p.task?'busy':'');st.textContent='دلوقتي: '+realState(p);const tb=B.querySelector('#ptasks');const sig=mine.map(t=>t.status+t.task).join('|');if(tb._sig!==sig){tb._sig=sig;tb.innerHTML=tasksHTML}return}
+  B.dataset.for=sel;
+  const h=chats[s.id]||[];
+  B.innerHTML=`<button class="back" type="button">→ الفريق</button><div class="who"><h3>${esc(s.name)}</h3><p>${esc(s.title)}${s.owner?' · '+fa(p,'يملكه')+' '+esc(s.owner):''}</p></div>
+  <div class="es ${p.task?'busy':''}" id="now">دلوقتي: ${esc(realState(p))}</div><p class="hint">${esc(s.purpose)}</p>
+  <div id="ptasks">${tasksHTML}</div>
+  <h3 style="font-size:15px;margin-top:14px">${fa(p,'اسأله')} على طول</h3><div class="msgs" id="msgs"></div>
+  <form id="ask"><textarea id="q" placeholder="سؤال أو مسودة سريعة لـ${esc(s.name)}"></textarea><div class="row" style="margin-top:6px;justify-content:space-between"><button class="btn ghost sm" id="clr" type="button">امسح الدردشة</button><button class="btn sm" id="go">اسأل</button></div></form>
+  <p class="hint">الدردشة هنا مش بتتسجّل. التكليف والقرارات بتروح لمحمود في محادثة المشروع (القرار 37).</p>`;
+  B.querySelector('.back').onclick=()=>{sel=null;B.dataset.for='';tab='team';renderSide()};
+  const Mg=B.querySelector('#msgs');h.forEach(t=>bub(Mg,t.role==='user'?'u':'a',t.content));
+  B.querySelector('#clr').onclick=()=>{if(busy)return;chats[s.id]=[];saveChats();Mg.textContent=''};
+  B.querySelector('#ask').onsubmit=e=>{e.preventDefault();chat(s,Mg)};
+  B.querySelector('#q').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();chat(s,Mg)}};
+}
+function bub(Mg,c,t){const d=document.createElement('div');d.className='m '+c;d.textContent=t;Mg.appendChild(d);return d}
+async function chat(s,Mg){
+  const qEl=$('#q');const q=qEl.value.trim();if(!q||busy)return;await ready;
+  if(!sample){bub(Mg,'sys','Claude مش متاح هنا. لو قفلت الإذن، فعّله من صلاحيات الصفحة.');return}
+  busy=true;qEl.value='';const h=chats[s.id]=chats[s.id]||[];h.push({role:'user',content:q});saveChats();
+  bub(Mg,'u',q);let out=bub(Mg,'a','بيفكر...');const sid=s.id;const live=()=>{if(!out.isConnected&&sel===sid){const M2=$('#msgs');if(M2){out=bub(M2,'a',out.textContent)}}return out};
+  const clean=[];for(const t of h.slice(-12)){if(clean.length&&clean[clean.length-1].role===t.role)clean[clean.length-1]=t;else clean.push(t)}
+  if(clean[0]&&clean[0].role==='assistant')clean.shift();
+  try{const r=await sample([{role:'user',content:(await preamble(s))+'\n\nده سؤال سريع (القرار 23). لو طلع تكليف أو قرار، قوله إن التكليف والقرارات بتروح لمحمود في محادثة المشروع (القرار 37). أكّد إنك جاهز.'},{role:'assistant',content:'جاهز.'},...clean],{onText:({text})=>{live().textContent=text}});
+    live().textContent=r.text;h.push({role:'assistant',content:r.text})}
+  catch(e){live().textContent=e&&e.code==='not_granted'?'الصفحة مش مسموح لها تكلّم Claude.':e&&e.code==='rate_limited'?'رسائل كتير ورا بعض، استنى دقيقة.':'حصلت مشكلة، جرّب تاني.';if(e&&e.text)h.push({role:'assistant',content:e.text});else h.pop()}
+  saveChats();busy=false;
+}
+
+
+/* ---------- dashboard ---------- */
+let dashData=null,dashLoaded=false;const answers={};
+const answered=a=>{const x=answers[a.id];return x&&(!x.title||x.title===a.title)?x:null};
+const L0=d=>{const n=new Date();const t=`${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,'0')}-${String(n.getDate()).padStart(2,'0')}`;return Math.ceil((new Date(d+'T00:00:00')-new Date(t+'T00:00:00'))/864e5)};
+const arr=x=>Array.isArray(x)?x.filter(v=>v&&typeof v==='object'):[];
+function showDash(on){$('#dash').hidden=!on;try{localStorage.setItem('waseed-view',on?'dash':'office')}catch(e){}if(on)renderDash();else if(glOK){size()}}
+$('#toOffice').onclick=()=>showDash(false);$('#toDash').onclick=()=>showDash(true);
+function renderDash(){
+  const d=dashData;
+  const aps=arr(d&&d.approvals);
+  const nowAps=aps.filter(a=>!a.later),laterAps=aps.filter(a=>a.later);const open=nowAps.filter(a=>!answered(a));
+  const launch=L0('2027-01-01');
+  const active=orders.reduce((n,o)=>n+(o.tasks||[]).filter(t=>t.status==='شغّال'||t.status==='في الطابور').length,0);
+  $('#kpis').innerHTML=[
+    [open.length,'مستني موافقتك',open.length?'warn':''],
+    [launch>0?launch:'✓',launch>0?'يوم على إطلاق موالف':'موالف اتطلق',''],
+    [String(d&&d.paidShops!=null?d.paidShops:0),'محل دافع (إشارة الجاهزية: 20)',''],
+    [active,'مهمة شغّالة من أوامرك','']
+  ].map(([v,l,c])=>`<div class="kpi ${c}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join('');
+  $('#dstamp').textContent=d?('آخر تحديث من محمود: '+(fmt(d.updatedAt)||'مش معروف')):(dashLoaded?'':'بيحمّل…');
+  if(!d){$('#laterbox').hidden=true;$('#aps').innerHTML=`<p class="empty">${!dashLoaded?'بيحمّل…':db?'لسه مفيش بيانات. محمود بيحدّث اللوحة من المشروع.':'اللوحة محتاجة تتفتح من claude.ai عشان تقرا بيانات الشركة.'}</p>`;}
+  else{const card=a=>{const an=answered(a);return `<div class="ap ${an?'done':''}"><div><h3>${esc(a.title)}</h3>${a.why?`<div class="why">${esc(a.why)}</div>`:''}${a.rec?`<div class="rec"><b>توصية محمود:</b> ${esc(a.rec)}</div>`:''}<div class="who">${esc(a.from||'')}${a.since?' · من '+esc(a.since):''}</div></div><div class="acts">${an?`<span class="ans">ردّك: ${esc(an.choice)}</span><span class="hint">محمود هيشوفه ويسجّله</span><button class="btn ghost sm" data-undo="${esc(a.id)}" type="button">غيّر ردّي</button>`:db?['موافق على التوصية','مش موافق','عايز أتكلم فيه','بعدين'].map((c,k)=>`<button class="btn ${k?'ghost ':''}sm" data-ans="${esc(a.id)}" data-c="${c}" type="button">${c}</button>`).join(''):'<span class="hint">ردّ على محمود في محادثة المشروع</span>'}</div></div>`};
+    $('#aps').innerHTML=nowAps.length?nowAps.map(card).join(''):'<p class="empty">مفيش حاجة مستنية موافقتك دلوقتي.</p>';
+    $('#laterbox').hidden=!laterAps.length;$('#latersum').textContent=`بعدين: ${laterAps.length} حاجات مش مستعجلة`;$('#aplater').innerHTML=laterAps.map(card).join('');}
+  document.querySelectorAll('#aps [data-ans],#aplater [data-ans]').forEach(b=>b.onclick=()=>answer(b.dataset.ans,b.dataset.c));
+  document.querySelectorAll('#aps [data-undo],#aplater [data-undo]').forEach(b=>b.onclick=()=>answer(b.dataset.undo,null));
+  const st=new Map(arr(d&&d.staff).map(x=>[String(x.id),x]));
+  $('#staffrows').innerHTML=STAFF.map(s=>{const p=people[s.id],x=st.get(s.id)||{};const live=p.task?fa(p,'شغّال على: ')+p.task:null;let last=null;orders.forEach(o=>(o.tasks||[]).forEach(t=>{if(t.role===s.id&&!last&&(t.status==='في المشروع'))last=t}));
+    const now=live||(last?'في المشروع: '+last.task:String(x.now||'مفيش مهمة مفتوحة'));
+    return `<tr><td data-l="الموظف"><span class="dot" style="display:inline-block;background:${s.c};margin-inline-end:6px"></span>${esc(s.name)}</td><td data-l="دلوقتي" class="${live?'busy':''}">${esc(now)}${x.waiting?`<div class="wait">مستني: ${esc(x.waiting)}</div>`:''}</td><td data-l="الجاي">${esc(x.next||'')}</td></tr>`}).join('');
+  $('#week').innerHTML=arr(d&&d.week).map(w=>`<li><span class="w">${esc(w.who||'')}</span><span>${esc(w.text||'')}</span></li>`).join('')||'<li><span></span><span class="hint">مفيش خطة متسجلة.</span></li>';
+  $('#activity').innerHTML=arr(d&&d.activity).map(w=>`<li><span class="w">${esc(w.when||'')}</span><span>${esc(w.text||'')}</span></li>`).join('')||'<li><span></span><span class="hint">مفيش جديد.</span></li>';
+  $('#myorders').innerHTML=orders.slice(0,6).map(o=>`<li><span class="w">${esc(fmt(o.createdAt))}</span><span><b>${esc(String(o.text).split('\n')[0].slice(0,140))}</b> · ${esc(o.status)}</span></li>`).join('')||'<li><span></span><span class="hint">لسه مفيش أوامر.</span></li>';
+  $('#topics').innerHTML=arr(d&&d.topics).map(w=>`<li><span class="w">${esc(w.when||'')}</span><span><b>${esc(w.title||'')}</b>${w.ask?' · '+esc(w.ask):''}</span></li>`).join('')||'<li><span></span><span class="hint">مفيش مواضيع مستنياك.</span></li>';
+  if(!$('#dnote').dataset.err)$('#dnote').textContent=db?'ردودك محفوظة في قاعدة بيانات المكتب، ومحمود بيقراها من المشروع. القرار بيتسجّل رسمي لما محمود يكتبه في سجل القرارات.':'';
+}
+async function answer(id,choice){
+  if(!db)return;
+  const a=arr(dashData&&dashData.approvals).find(x=>x.id===id);const prev=answers[id];
+  const at=new Date().toISOString();
+  if(choice)answers[id]={choice,at,title:a?a.title:''};else delete answers[id];
+  const note=$('#dnote');delete note.dataset.err;renderDash();
+  try{if(choice)await db.doc('answers/'+id).set({choice,at,title:a?String(a.title):'',dashUpdatedAt:String(dashData&&dashData.updatedAt||'')});else await db.doc('answers/'+id).delete()}
+  catch(e){if(prev)answers[id]=prev;else delete answers[id];note.dataset.err='1';renderDash();note.textContent='ردّك متحفظش. جرّب تاني أو ابعته لمحمود في محادثة المشروع.'}
+}
+function listenDash(){if(!db){dashLoaded=true;renderDash();return}
+  const tm=setTimeout(()=>{dashLoaded=true;if(!dashData)renderDash()},10000);
+  try{db.doc('dashboard/now').onSnapshot(snap=>{clearTimeout(tm);dashLoaded=true;dashData=snap.exists?(snap.data()||null):null;renderDash()},()=>{clearTimeout(tm);dashLoaded=true;renderDash()});
+  db.collection('answers').onSnapshot(snap=>{Object.keys(answers).forEach(k=>delete answers[k]);snap.docs.forEach(d=>{const v=d.data()||{};if(v.choice)answers[d.id]={choice:String(v.choice),at:String(v.at||''),title:String(v.title||'')}});renderDash()},()=>{const n=$('#dnote');n.dataset.err='1';n.textContent='مش قادر أقرا ردودك المحفوظة دلوقتي.'})}catch(e){dashLoaded=true;renderDash()}}
+
+/* ---------- boot ---------- */
+const broken=[];orders=loadLocal().map(o=>{if(o.live||(o.tasks||[]).some(t=>t.status==='شغّال'||t.status==='في الطابور')){o.status='اتقطع قبل ما يخلص';(o.tasks||[]).forEach(t=>{if(t.status==='شغّال'||t.status==='في الطابور')t.status='اتعطل'});delete o.live;broken.push(o)}return o});
+glOK=initGL();
+if(glOK)v3=new THREE.Vector3();else{$('#nogl').hidden=false;document.querySelectorAll('.vbtn[data-v]').forEach(b=>b.hidden=true)}
+if(glOK)buildLabels();
+syncPeople();renderSide();
+if(glOK){requestAnimationFrame(loop);setInterval(()=>{Object.values(people).forEach(p=>{if(Math.random()<.18)idle(p)})},7000)}
+showDash(false);
+ready.then(()=>{broken.forEach(persist);listen();listenDash();if(!files)$('#cmdhint').textContent='محمود بيوزّع الأمر. الموظفين هيشتغلوا من الملخص لأن ملفات المشروع مش متاحة هنا.'});
+}
+</script>
+
+</body></html>
